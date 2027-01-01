@@ -232,10 +232,17 @@ function mark(){
   document.querySelectorAll("#page .w").forEach(w=>w.classList.toggle("saved",!!words[w.dataset.w]));
 }
 function save(){
-  const k=cur.dataset.w,[sr,en]=shown.p[n][cur.closest(".s").dataset.i].split("|");
-  const old=words[k],d=old?old.d||[]:[],now=num(new Date());
-  if(!d.includes(now))d.push(now);
-  words[k]={m:dict[k]||k,sr,en,d,undated:old?!old.d||!!old.undated:false};store();
+  const k=cur.dataset.w;
+  if(words[k]){
+    delete words[k];
+    store();
+    icon($("tip").querySelector("button"),false);
+    return;
+  }
+  const [sr,en]=shown.p[n][cur.closest(".s").dataset.i].split("|");
+  const now=num(new Date());
+  words[k]={m:dict[k]||k,sr,en,d:[now],undated:false};
+  store();
   icon($("tip").querySelector("button"),true);
 }
 function icon(b,on){

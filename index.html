@@ -37,6 +37,12 @@ button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:
 .s{border-bottom:1px solid var(--dot);padding-bottom:.25rem}
 article{background:var(--page);box-shadow:0 2px 12px var(--dot);margin:1rem 0;padding:1.75rem 1.5rem;border-left:.5rem solid var(--plum);min-height:17rem}
 h2{font-size:1.2rem;margin:0 0 1rem}
+#date{margin:1.6rem 0 .8rem;color:var(--soft);font-size:1rem;font-weight:700;letter-spacing:.015em}
+.story-heading{margin:0 0 1.35rem;padding:0 0 1.15rem;border-bottom:1px solid var(--dot)}
+.story-heading h2{margin:0;color:var(--ink);font-size:clamp(1.55rem,4vw,2rem);line-height:1.25;letter-spacing:-.025em}
+.story-heading .title-en{display:block;margin:.45rem 0 0;color:var(--soft);font-size:1.05rem;line-height:1.45;font-weight:400}
+article .s{margin:.55rem 0;padding-bottom:.65rem}
+@media(max-width:420px){article{padding:1.35rem 1.1rem}.story-heading{margin-bottom:1.1rem;padding-bottom:1rem}.story-heading h2{font-size:1.5rem}}
 .s{display:block;font-size:1.4rem;line-height:1.7;margin:.35rem 0}
 .w{cursor:help;border-radius:.2rem}
 .w:hover,.w:focus{background:var(--mark)}
@@ -243,7 +249,7 @@ function renderStory(day,dateKey){
   $("bar").value=left;
   $("stat").textContent=`Stories finished: ${fin}`;
   shown=day;
-  $("page").innerHTML=`<h2 lang="sr">${sr} <small class="en" style="display:inline">(${en})</small></h2>`+day.p[n].map((s,i)=>{
+  $("page").innerHTML=`<header class="story-heading"><h2 lang="sr">${sr}</h2><p class="title-en" lang="en">${en}</p></header>`+day.p[n].map((s,i)=>{
     const [a,b]=s.split("|");
     return `<div class="s" data-i="${i}"><span lang="sr">${a.replace(/\p{L}+/gu,w=>`<span class="w" tabindex="0" data-w="${w.toLowerCase()}">${w}</span>`)}</span><button class="tr" aria-label="Translate sentence" aria-expanded="false">EN</button><span class="en">${b}</span></div>`;
   }).join("");

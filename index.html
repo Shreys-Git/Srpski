@@ -357,6 +357,7 @@ $("next").onclick=()=>{n++;render()};
 $("all").onclick=e=>{const on=$("page").classList.toggle("all");e.target.setAttribute("aria-pressed",on)};
 
 const isoToday=()=>new Date().toLocaleDateString("en-CA");
+$("storyDate").min=isoToday();
 $("storyDate").value=isoToday();
 function chatPrompt(){
   const date=$("storyDate").value||isoToday(),level=$("storyLevel").value,prompt=$("storyPrompt").value.trim();
@@ -382,7 +383,15 @@ Return the complete story only inside one fenced Markdown code block labelled js
 {"date":"${date}","level":"${level}","title":{"sr":"Serbian title","en":"English title"},"pages":[[{"sr":"Serbian sentence","en":"English translation"}]]}
 Do not include extra keys.`;
 }
-$("generate").onclick=()=>{window.open("https://chatgpt.com/?q="+encodeURIComponent(chatPrompt()),"_blank","noopener,noreferrer")};
+$("generate").onclick=()=>{
+  const date=$("storyDate").value;
+  if(!date||date<isoToday()){
+    alert("Stories can only be generated or updated for today or a future date. Past stories cannot be changed.");
+    $("storyDate").value=isoToday();
+    return;
+  }
+  window.open("https://chatgpt.com/?q="+encodeURIComponent(chatPrompt()),"_blank","noopener,noreferrer");
+};
 function cleanStoryJSON(raw){
   let text=String(raw??"").trim();
   text=text.replace(/^\uFEFF/,"").replace(/^\s*```(?:json)?\s*/i,"").replace(/\s*```\s*$/,"");

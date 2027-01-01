@@ -434,6 +434,9 @@ function finishPrompt(){
 This is a Finish & Save request from the Serbian story reader. The story has been completed:
 ${JSON.stringify(payload.story,null,2)}
 
+Calendar tracking start date:
+${payload.calendar_start_date}
+
 New vocabulary to add:
 ${JSON.stringify(payload.new_words,null,2)}
 

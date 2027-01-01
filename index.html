@@ -391,7 +391,7 @@ function tip(e){
   }
   clearTimeout(timer);
   cur=w;
-  const meaning=storyDict[w.dataset.w]||w.dataset.w;
+  const meaning=storyDict[w.dataset.w]||"Translation unavailable";
   let label=t.querySelector(".meaning");
   let saveButton=t.querySelector("button");
   if(!label){

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Priča dana: Serbian stories</title>
+<meta name="claude:search" content="A daily Serbian reader for beginners at A1 level. Read a short five-page story and hover or tap words to see English translations. Looks like pages of a small book. A graded reader for learning Serbian.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7fd;--page:#ffffff;--ink:#2d3756;--soft:#626d8c;--plum:#3d5bc4;--mark:#ffe8a0;--dot:rgba(61,91,196,.11);box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121725;--page:#1b2236;--ink:#e5e9f6;--soft:#a5aec9;--plum:#a8baff;--mark:#574a1c;--dot:rgba(168,186,255,.09)}
+body{background-image:radial-gradient(var(--dot) 1px,transparent 1.5px);background-size:14px 14px}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Literata,Georgia,serif}
+main{max-width:38rem;margin:auto;padding:1.5rem 1rem 3rem}
+h1{color:var(--plum);font-size:2rem;margin:0}
+p.sub{color:var(--soft);margin:.25rem 0 1.25rem}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:.3rem;padding:.4rem .8rem;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,.s:focus-visible,.w:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--page)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.s{border-bottom:1px solid var(--dot);padding-bottom:.25rem}
+article{background:var(--page);box-shadow:0 2px 12px var(--dot);margin:1rem 0;padding:1.75rem 1.5rem;border-left:.5rem solid var(--plum);min-height:17rem}
+h2{font-size:1.2rem;margin:0 0 1rem}
+.s{display:block;font-size:1.4rem;line-height:1.7;margin:.35rem 0}
+.w{cursor:help;border-radius:.2rem}
+.w:hover,.w:focus{background:var(--mark)}
+.en{display:none;font-size:1rem;color:var(--soft);line-height:1.4}
+.s.open .en,.all .en{display:block}
+button.tr{font-size:.75rem;padding:0 .4rem;margin-left:.5rem;color:var(--soft);vertical-align:middle}
+.w.saved{text-decoration:underline 2px var(--plum);text-underline-offset:4px}
+.tabs{display:flex;gap:.25rem;border-bottom:2px solid var(--dot);margin-bottom:.5rem}
+.tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--soft)}
+.tabs button[aria-selected=true]{color:var(--plum);border-bottom-color:var(--plum);font-weight:700}
+.card{position:relative;background:var(--page);border-radius:.75rem;box-shadow:0 2px 12px var(--dot);padding:1rem 1.25rem;margin:.75rem 0}
+.card h3{margin:0 3rem 0 0;font-size:1.5rem;color:var(--plum)}
+.card p{margin:.6rem 0 0;font-size:1.1rem}
+.card small{display:block;color:var(--soft)}
+.card mark{background:var(--mark);color:inherit;border-radius:.2rem}
+.del{position:absolute;top:.75rem;right:.75rem;display:flex;padding:.4rem;border:0;color:var(--soft)}
+.del:hover{color:#c0392b}
+.del svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2;pointer-events:none}
+.show{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;border:0;border-radius:2rem;padding:.4rem .9rem;color:var(--plum);background:var(--dot)}
+.show[aria-expanded=true]{background:var(--plum);color:var(--page)}
+.show svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2}
+.show *{pointer-events:none}
+.ans{margin-top:.6rem;padding:.6rem .9rem;background:var(--dot);border-left:3px solid var(--plum);border-radius:.4rem}
+.ans strong{font-size:1.15rem}
+.dates{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem;font-size:.8rem}
+.dates span{border:1px solid var(--dot);border-radius:1rem;padding:.1rem .6rem;color:var(--soft)}
+@media(max-width:420px){.bar{gap:.5rem}header button{width:2.4rem;height:2.4rem}.logo{display:none}}
+#tip{position:fixed;display:none;background:var(--ink);color:var(--page);padding:.25rem .6rem;border-radius:.3rem;font-size:.95rem;max-width:14rem;z-index:3}
+#tip{align-items:center;gap:.4rem}
+#tip button{display:flex;flex:none;color:inherit;border:0;padding:.25rem}
+#tip svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;pointer-events:none}
+#tip button.on svg{fill:currentColor}
+#track{margin-top:.75rem}
+#track h2{margin:0 0 .35rem}
+#bar{width:100%;height:.6rem;accent-color:var(--plum)}
+#stat{color:var(--soft);font-size:.95rem}
+article .s{display:grid;grid-template-columns:1fr auto;column-gap:.75rem;align-items:start;padding-bottom:.4rem}
+.s .en{grid-column:1/-1}
+article button.tr{margin:.25rem 0 0;width:2.2rem;height:1.8rem;padding:0;border:1px solid var(--dot);border-radius:1rem;font-size:.75rem;font-weight:700;color:var(--plum);background:var(--dot)}
+article button.tr[aria-expanded=true]{background:var(--plum);color:var(--page)}
+nav{justify-content:space-between}
+nav button{display:grid;place-items:center;width:3rem;height:3rem;padding:0;border:0;border-radius:50%;background:var(--plum);color:var(--page);box-shadow:0 3px 10px var(--dot)}
+nav button:disabled{background:var(--dot);color:var(--soft);box-shadow:none}
+nav svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#num{display:flex;gap:.45rem}
+#num i{width:.6rem;height:.6rem;border-radius:1rem;background:var(--soft);opacity:.35}
+#num i.on{width:1.6rem;background:var(--plum);opacity:1}
+.allrow{text-align:center;margin-top:1.25rem}
+#all{display:inline-flex;align-items:center;gap:.6rem;border:0;background:none;color:var(--soft);font-size:.95rem}
+#all[aria-pressed=true]{background:none;color:var(--ink)}
+#all i{width:2.4rem;height:1.35rem;border-radius:1rem;background:var(--soft);opacity:.5;position:relative}
+#all i::after{content:"";position:absolute;top:.15rem;left:.15rem;width:1.05rem;height:1.05rem;border-radius:50%;background:#fff}
+#all[aria-pressed=true] i{background:var(--plum);opacity:1}
+#all[aria-pressed=true] i::after{left:1.2rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:1;background:linear-gradient(135deg,#2c3f8f,#4566d0);color:#fff;box-shadow:0 4px 16px rgba(20,30,70,.22)}
+.bar{max-width:38rem;margin:auto;padding:.8rem 1rem;display:flex;align-items:center;gap:.75rem}
+.logo{width:2.75rem;height:2.75rem;flex:none;display:grid;place-items:center;background:#fff;color:#2c3f8f;border-radius:.6rem;font-size:1.7rem;font-weight:700}
+.name{flex:1;min-width:0}
+header h1{color:inherit;font-size:1.4rem;line-height:1.15}
+.name span{display:block;font-size:.82rem;opacity:.85}
+header button{width:2.75rem;height:2.75rem;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}
+header button:hover{box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+header button:focus-visible{outline-color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#2c3f8f;z-index:2}
+#calbtn{display:flex;padding:.5rem}
+dialog{background:var(--page);color:var(--ink);border:1px solid var(--soft);border-radius:.5rem;padding:0;width:min(22rem,calc(100% - 2rem))}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.box{padding:1rem}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;text-align:center;margin-top:.5rem}
+#grid button{padding:.4rem 0}
+button.done,button.done[aria-pressed=true]{background:#1f7a45;border-color:#1f7a45;color:#fff}
+#month{flex:1;text-align:center}
+.creator,.backup{background:var(--page);border:1px solid var(--dot);border-radius:.75rem;padding:1rem;margin:1rem 0;box-shadow:0 2px 12px var(--dot)}
+.creator h2{margin:0 0 .75rem;color:var(--plum)}
+.creator label{display:block;font-size:.9rem;font-weight:700;margin:.5rem 0;color:var(--soft)}
+.creator input,.creator select,.creator textarea{display:block;width:100%;box-sizing:border-box;margin-top:.25rem;padding:.65rem;border:1px solid var(--soft);border-radius:.4rem;background:var(--bg);color:var(--ink);font:inherit}
+.creategrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.creator textarea{resize:vertical}
+.creator .primary{background:var(--plum);color:white;border-color:var(--plum);margin:.5rem 0}
+.creator details{margin-top:.5rem;border-top:1px solid var(--dot);padding-top:.75rem}
+.creator summary{cursor:pointer;color:var(--plum);font-weight:700}
+.hint,.backup span{display:block;color:var(--soft);font-size:.85rem}
+#importStatus{font-size:.85rem;margin-left:.5rem}
+.backup{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;font: .9rem/1.4 system-ui,sans-serif}
+.backup span{flex:1;min-width:12rem}
+@media(max-width:420px){.creategrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo" aria-hidden="true">Ћ</div><div class="name"><h1>Priča dana</h1><span>Serbian, one story a day</span></div><button id="theme"></button><button id="calbtn" aria-label="Open calendar" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div></header>
+<main>
+<div class="tabs" role="tablist"><button role="tab" id="tabStory" aria-selected="true">Story</button><button role="tab" id="tabWords" aria-selected="false">Saved words</button></div>
+<div id="storyView">
+<section class="creator" aria-labelledby="createTitle">
+  <h2 id="createTitle">Create a story for a day</h2>
+  <div class="creategrid">
+    <label>Story date<input id="storyDate" type="date"></label>
+    <label>Difficulty<select id="storyLevel"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+  </div>
+  <label>Optional story prompt<textarea id="storyPrompt" rows="2" placeholder="e.g. Someone misses a train in Novi Sad and meets a helpful stranger…"></textarea></label>
+  <button id="generate" class="primary">Open ChatGPT to generate story ↗</button>
+  <details><summary>Already have a story? Import ChatGPT JSON</summary>
+    <p class="hint">Paste the JSON returned by ChatGPT below. Importing saves it in this browser and opens the story.</p>
+    <textarea id="storyImport" rows="7" spellcheck="false" placeholder='{"date":"2027-01-01","level":"A1","title":{"sr":"...","en":"..."},"pages":[...]}'></textarea>
+    <button id="importStory">Import story</button><span id="importStatus" role="status"></span>
+  </details>
+</section>
+<section class="backup"><strong>Backup</strong><span>Export your stories and saved words as a JSON file. Commit that file to GitHub to keep a permanent copy.</span><button id="exportData">Export backup</button></section>
+<section id="track"><h2 id="left"></h2><progress id="bar" max="75" aria-labelledby="left"></progress><div id="stat"></div></section>
+<p class="sub">Level A1. Point at or tap a word to see its meaning and save it. Press EN to translate a whole sentence.</p>
+<dialog id="cal" aria-label="Calendar"><div class="box"><div class="row"><button id="pm" aria-label="Previous month">‹</button><strong id="month"></strong><button id="nm" aria-label="Next month">›</button></div><div id="grid"></div><p><button id="close">Close</button></p></div></dialog>
+<div id="date"></div>
+<article id="page" aria-live="polite"></article>
+<nav class="row"><button id="prev" aria-label="Previous page" title="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="num" role="img"></span><button id="next" aria-label="Next page" title="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></nav>
+<p class="allrow"><button id="all" aria-pressed="false"><i aria-hidden="true"></i>Show all translations</button></p>
+</div>
+<div id="wordsView" hidden><div id="list"></div></div>
+</main>
+<div id="tip"></div>
+<script>
+const days=[{"t":"Ana u Beogradu|Ana in Belgrade","p":[["Zdravo, ja sam Ana.|Hello, I am Ana.","Ja sam iz Londona.|I am from London.","Sada sam u Beogradu.|Now I am in Belgrade.","Beograd je veliki grad.|Belgrade is a big city.","Moj stan je mali, ali lep.|My flat is small but nice."],["Danas je moj prvi dan u stanu.|Today is my first day in the flat.","Jutro je i ja sam gladna.|It is morning and I am hungry.","Nemam hleb.|I have no bread.","Nemam ni mleko.|I have no milk either.","Moram da idem u prodavnicu.|I have to go to the shop."],["Prodavnica je blizu.|The shop is near.","U prodavnici radi jedan čovek.|A man works in the shop.","„Dobar dan!“, kaže on.|“Good day!”, he says.","„Dobar dan. Hleb i mleko, molim.“|“Good day. Bread and milk, please.”","„Izvolite.“|“Here you are.”"],["„Koliko košta?“, pitam ja.|“How much is it?”, I ask.","„Dvesta dinara“, kaže čovek.|“Two hundred dinars”, says the man.","Ja imam novac.|I have money.","„Hvala, doviđenja!“|“Thank you, goodbye!”","„Doviđenja i prijatan dan!“|“Goodbye and have a nice day!”"],["Sada sam opet u stanu.|Now I am in the flat again.","Jedem hleb i pijem mleko.|I eat bread and drink milk.","Hleb je vrlo dobar.|The bread is very good.","Više nisam gladna.|I am not hungry any more.","Volim moj novi grad.|I love my new city."]]},{"t":"Novi komšija|The new neighbour","p":[["Danas je subota.|Today is Saturday.","Ana je u stanu.|Ana is in the flat.","Ona pije kafu.|She is drinking coffee.","Neko je na vratima.|Someone is at the door.","Ana otvara vrata.|Ana opens the door."],["To je jedan čovek i jedan pas.|It is a man and a dog.","„Dobar dan, ja sam vaš komšija.“|“Good day, I am your neighbour.”","„Ja se zovem Marko.“|“My name is Marko.”","„Drago mi je, ja sam Ana.“|“Nice to meet you, I am Ana.”","„A ovo je moj pas Bobi.“|“And this is my dog Bobi.”"],["Bobi je mali i brz.|Bobi is small and fast.","On odmah ulazi u stan.|He comes into the flat at once.","Ana se smeje.|Ana laughs.","„Da li hoćete kafu?“, pita ona.|“Would you like coffee?”, she asks.","„Da, hvala“, kaže Marko.|“Yes, thank you”, says Marko."],["Marko i Ana piju kafu.|Marko and Ana drink coffee.","„Da li volite Beograd?“|“Do you like Belgrade?”","„Da, ali ne govorim dobro srpski.“|“Yes, but I do not speak Serbian well.”","„Govorite vrlo dobro!“|“You speak very well!”","„Hvala, učim svaki dan.“|“Thank you, I study every day.”"],["„Sutra idemo u park“, kaže Marko.|“Tomorrow we are going to the park”, says Marko.","„Da li hoćete sa nama?“|“Do you want to come with us?”","„Hoću, vrlo rado!“|“I do, very gladly!”","„Vidimo se sutra.“|“See you tomorrow.”","Sada Ana ima novog druga.|Now Ana has a new friend."]]},{"t":"U parku|In the park","p":[["Danas je nedelja.|Today is Sunday.","Vreme je lepo i sunce sija.|The weather is nice and the sun is shining.","Ana i Marko idu u park.|Ana and Marko go to the park.","Bobi ide sa njima.|Bobi goes with them.","Park je veliki i zelen.|The park is big and green."],["Ana i Marko šetaju.|Ana and Marko are walking.","Deca se igraju.|The children are playing.","Bobi trči i igra se.|Bobi runs and plays.","Marko priča o gradu.|Marko talks about the city.","Ana sluša i uči nove reči.|Ana listens and learns new words."],["„Gde je Bobi?“, pita Ana.|“Where is Bobi?”, Ana asks.","Marko ne vidi psa.|Marko does not see the dog.","„Bobi! Bobi!“, zove on.|“Bobi! Bobi!”, he calls.","Ali pas ne dolazi.|But the dog does not come.","Oni traže psa po parku.|They look for the dog around the park."],["Bobi je pored kafića.|Bobi is next to the café.","On jede sendvič.|He is eating a sandwich.","To nije njegov sendvič!|It is not his sandwich!","„Izvinite, molim vas!“, kaže Marko.|“I am so sorry!”, says Marko.","Čovek se smeje: „Nema problema.“|The man laughs: “No problem.”"],["Marko kupuje novi sendvič za čoveka.|Marko buys a new sandwich for the man.","Bobi više nije gladan.|Bobi is not hungry any more.","Sada on spava.|Now he is sleeping.","Ana i Marko sede i piju sok.|Ana and Marko sit and drink juice.","„Ovo je lep dan“, kaže Ana.|“This is a nice day”, says Ana."]]}];
+const dict={};
+let importedStories={};
+try{importedStories=JSON.parse(localStorage.getItem("importedStories")||"{}")}catch(e){importedStories={}}
+
+("zdravo:hello|ja:I|sam:am|iz:from|londona:London|sada:now|u:in, to|beogradu:Belgrade|beograd:Belgrade|je:is|veliki:big|grad:city|moj:my|stan:flat|mali:small|ali:but|lep:nice|jutro:morning|gladna:hungry (female)|nemam:I don't have|hleb:bread|i:and|mleko:milk|idem:I go|prodavnicu:shop|prodavnica:shop|blizu:near|dobar:good|dan:day|kaže:says|prodavac:shop assistant|molim:please|izvolite:here you are|hvala:thank you|doviđenja:goodbye|"+
+"danas:today|subota:Saturday|ana:Ana|pije:drinks|kafu:coffee|neko:someone|na:at, on|vratima:door|to:it, that|komšija:neighbour|se:self (reflexive)|zovem:I call|drago:glad|mi:to me|marko:Marko|ima:has|psa:dog (object form)|pas:dog|zove:calls|bobi:Bobi|brz:fast|da:yes; to|li:(question word)|voliš:you like|mnogo:a lot|volim:I like|ne:not, no|govorim:I speak|dobro:well|srpski:Serbian|govoriš:you speak|vrlo:very|hoćeš:do you want|idemo:we go, let's go|park:park|hoću:I want|"+
+"parku:park|zelen:green|vreme:weather|lepo:nice|sunce:sun|sija:shines|šetaju:they walk|trči:runs|deca:children|igraju:they play|gde:where|pita:asks|vidi:sees|pored:next to|kafića:café|on:he|jede:eats|sendvič:sandwich|nije:is not|njegov:his|izvinite:sorry, excuse me|čovek:man|smeje:laughs|nema:there is no|problema:problem|gladan:hungry (male)")
+.concat("|prvi:first|stanu:flat|ni:either, nor|moram:I must|prodavnici:shop|radi:works|jedan:one, a|koliko:how much|košta:costs|pitam:I ask|dvesta:two hundred|dinara:dinars|imam:I have|novac:money|prijatan:pleasant|opet:again|jedem:I eat|pijem:I drink|više:more (any more)|nisam:I am not|novi:new|ona:she|otvara:opens|vrata:door|vaš:your|a:and, but|ovo:this|odmah:at once|ulazi:comes in|stan:flat|hoćete:you want|piju:they drink|volite:you like|govorite:you speak|učim:I study|svaki:every|sutra:tomorrow|sa:with|nama:us|rado:gladly|vidimo:we see|novog:new|druga:friend|nedelja:Sunday|idu:they go|ide:goes|njima:them|igra:plays|priča:talks|o:about|gradu:city|sluša:listens|uči:learns|nove:new|reči:words|zove:calls|dolazi:comes|oni:they|traže:they look for|po:around|vas:you|kupuje:buys|za:for|čoveka:man|spava:sleeps|sede:they sit|sok:juice")
+.split("|").forEach(x=>{const i=x.indexOf(":");dict[x.slice(0,i)]=x.slice(i+1)});
+
+const $=id=>document.getElementById(id);
+function theme(t){
+  document.documentElement.dataset.theme=t;
+  $("theme").textContent=t=="dark"?"\u2600\uFE0E":"\u263E\uFE0E";
+  $("theme").setAttribute("aria-label",t=="dark"?"Switch to light mode":"Switch to dark mode");
+}
+try{theme(localStorage.getItem("theme")||"light")}catch(e){theme("light")}
+$("theme").onclick=()=>{
+  const t=document.documentElement.dataset.theme=="dark"?"light":"dark";
+  theme(t);try{localStorage.setItem("theme",t)}catch(e){}
+};
+const num=x=>Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/864e5;
+const today=num(new Date());
+let start=today,done={},n=0,sel=today,view=new Date();
+try{
+  const s=+localStorage.getItem("start");
+  if(s)start=num(new Date(s));else localStorage.setItem("start",Date.now());
+  done=JSON.parse(localStorage.getItem("done"))||{};
+}catch(e){}
+
+function render(){
+  $("tip").style.display="none";
+  const dateKey=new Date(sel*864e5).toISOString().slice(0,10);
+  const day=importedStories[dateKey]||days[Math.max(0,sel-start)%days.length],[sr,en]=day.t.split("|");
+  if(n==4&&!done[sel]){done[sel]=1;try{localStorage.setItem("done",JSON.stringify(done))}catch(e){}}
+  $("calbtn").classList.toggle("done",!!done[sel]);
+  $("date").textContent=(sel==today?"Today, ":"")+new Date(sel*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});
+  calendar();
+  const dayNo=today-start+1,left=Math.max(0,75-(today-start)),fin=Object.keys(done).length;
+  $("left").textContent=`${day.level||"A1"}: ${left} ${left==1?"day":"days"} left`;
+  $("bar").value=Math.min(75,dayNo);
+  $("stat").textContent=importedStories[dateKey]?`${day.level||"A1"} story · imported for this date.`:`${left?`Day ${dayNo} of 75`:"75 days complete"}. Stories finished: ${fin}.`;
+  shown=day;
+  $("page").innerHTML=`<h2 lang="sr">${sr} <small class="en" style="display:inline">(${en})</small></h2>`+day.p[n].map((s,i)=>{
+    const [a,b]=s.split("|");
+    return `<div class="s" data-i="${i}"><span lang="sr">${a.replace(/\p{L}+/gu,w=>`<span class="w" tabindex="0" data-w="${w.toLowerCase()}">${w}</span>`)}</span><button class="tr" aria-label="Translate sentence" aria-expanded="false">EN</button><span class="en">${b}</span></div>`;
+  }).join("");
+  mark();
+  $("num").innerHTML=[0,1,2,3,4].map(i=>`<i class="${i==n?"on":""}"></i>`).join("");
+  $("num").setAttribute("aria-label",`Page ${n+1} of 5`);
+  $("prev").disabled=!n;$("next").disabled=n==4;
+}
+function calendar(){
+  const y=view.getFullYear(),m=view.getMonth(),g=$("grid");
+  $("month").textContent=view.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  g.innerHTML=["Mo","Tu","We","Th","Fr","Sa","Su"].map(x=>`<span>${x}</span>`).join("")+"<span></span>".repeat((new Date(y,m,1).getDay()+6)%7);
+  for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
+    const k=num(new Date(y,m,i)),b=document.createElement("button");
+    b.textContent=i;b.disabled=k<start||k>today;
+    b.className=done[k]?"done":"";b.setAttribute("aria-pressed",k==sel);
+    b.onclick=()=>{sel=k;n=0;toggle(false);render()};
+    g.append(b);
+  }
+}
+function toggle(open){open?$("cal").showModal():$("cal").close()}
+$("calbtn").onclick=()=>{tab(false);toggle(true)};
+$("close").onclick=()=>toggle(false);
+$("cal").onclick=e=>{if(e.target==$("cal"))toggle(false)};
+$("pm").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);calendar()};
+$("nm").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);calendar()};
+let words={},cur,shown,timer;
+try{words=JSON.parse(localStorage.getItem("words"))||{}}catch(e){}
+for(const v of Object.values(words))if(!v.d||v.undated){v.d=[...new Set([Date.UTC(2027,0,1)/864e5,...(v.d||[])])];delete v.undated}
+try{localStorage.setItem("words",JSON.stringify(words))}catch(e){}
+function store(){try{localStorage.setItem("words",JSON.stringify(words))}catch(e){}mark()}
+function mark(){
+  const c=Object.keys(words).length;$("tabWords").textContent="Saved words"+(c?` (${c})`:"");
+  document.querySelectorAll("#page .w").forEach(w=>w.classList.toggle("saved",!!words[w.dataset.w]));
+}
+function save(){
+  const k=cur.dataset.w,[sr,en]=shown.p[n][cur.closest(".s").dataset.i].split("|");
+  const old=words[k],d=old?old.d||[]:[],now=num(new Date());
+  if(!d.includes(now))d.push(now);
+  words[k]={m:dict[k]||k,sr,en,d,undated:old?!old.d||!!old.undated:false};store();
+  icon($("tip").querySelector("button"),true);
+}
+function icon(b,on){
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+  b.className=on?"on":"";b.title=on?"Saved":"Save word";b.setAttribute("aria-label",b.title);
+}
+const day_=k=>new Date(k*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+function used(k){
+  const out=[];
+  for(let x=start;x<=today;x++)if(days[(x-start)%days.length].p.flat().some(s=>(s.split("|")[0].toLowerCase().match(/\p{L}+/gu)||[]).includes(k)))out.push(x);
+  return out;
+}
+function list(){
+  $("list").innerHTML=Object.entries(words).reverse().map(([k,v])=>{
+    const d=v.d||[],first=v.undated||!d.length,again=first?d:d.slice(1);
+    return `<div class="card"><button class="del" data-k="${k}" aria-label="Remove ${k}" title="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button><h3 lang="sr">${k}</h3><p lang="sr">${v.sr.replace(/\p{L}+/gu,w=>w.toLowerCase()==k?`<mark>${w}</mark>`:w)}</p><div class="dates"><span>First added: ${first?"not recorded":day_(d[0])}</span>${again.map(x=>`<span>Again: ${day_(x)}</span>`).join("")}${used(k).map(x=>`<span>In the story: ${day_(x)}</span>`).join("")}</div><p><button class="show" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg><span>Show meaning</span></button></p><div class="ans" hidden><strong>${v.m}</strong><small>${v.en}</small></div></div>`;
+  }).join("")||"<p>No saved words yet. Tap a word in the story, then press the bookmark icon.</p>";
+}
+function tab(w){
+  $("storyView").hidden=w;$("wordsView").hidden=!w;$("tip").style.display="none";
+  $("tabStory").setAttribute("aria-selected",!w);$("tabWords").setAttribute("aria-selected",w);
+  if(w)list();
+}
+$("tabStory").onclick=()=>tab(false);
+$("tabWords").onclick=()=>tab(true);
+$("list").onclick=e=>{
+  const k=e.target.dataset.k;
+  if(k){delete words[k];store();list()}
+  const b=e.target.closest(".show");
+  if(b){
+    const a=b.parentElement.nextElementSibling;a.hidden=!a.hidden;
+    b.lastElementChild.textContent=a.hidden?"Show meaning":"Hide meaning";b.setAttribute("aria-expanded",!a.hidden);
+  }
+};
+$("page").addEventListener("click",e=>{
+  const b=e.target.closest(".tr");
+  if(b)b.setAttribute("aria-expanded",b.parentElement.classList.toggle("open"));
+});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.matches(".w")){cur=e.target;save()}});
+function tip(e){
+  const w=e.target.closest(".w"),t=$("tip");
+  if(t.contains(e.target)){clearTimeout(timer);return}
+  if(!w){
+    clearTimeout(timer);
+    if(e.type=="click")t.style.display="none";else timer=setTimeout(()=>t.style.display="none",400);
+    return;
+  }
+  clearTimeout(timer);cur=w;
+  t.textContent=dict[w.dataset.w]||w.dataset.w;
+  const s=document.createElement("button");
+  icon(s,!!words[w.dataset.w]);s.onclick=save;
+  t.append(s);t.style.display="flex";
+  const r=w.getBoundingClientRect();
+  t.style.left=Math.max(8,Math.min(r.left,innerWidth-t.offsetWidth-8))+"px";
+  t.style.top=(r.top-t.offsetHeight-6)+"px";
+}
+["mouseover","focusin","click"].forEach(v=>document.addEventListener(v,tip));
+addEventListener("scroll",()=>$("tip").style.display="none");
+$("prev").onclick=()=>{n--;render()};
+$("next").onclick=()=>{n++;render()};
+$("all").onclick=e=>{const on=$("page").classList.toggle("all");e.target.setAttribute("aria-pressed",on)};
+
+const isoToday=()=>new Date().toLocaleDateString("en-CA");
+$("storyDate").value=isoToday();
+function chatPrompt(){
+  const date=$("storyDate").value||isoToday(),level=$("storyLevel").value,prompt=$("storyPrompt").value.trim();
+  return `Create a Serbian graded-reader story for a language learner. Return ONLY valid JSON, with no markdown fences or commentary, using exactly this schema: {"date":"${date}","level":"${level}","title":{"sr":"Serbian title","en":"English title"},"pages":[[{"sr":"Serbian sentence","en":"English translation"}]]}. The pages array must contain exactly 5 pages, each with exactly 5 sentence objects. Use Serbian Latin script. Match vocabulary, grammar, sentence length and complexity to CEFR ${level}. Provide natural, accurate English translations. The title and all story content must be original. ${prompt?`Story idea: ${prompt}`:`Choose an engaging everyday-life topic suitable for ${level}.`} Do not include extra keys.`;
+}
+$("generate").onclick=()=>{location.href="https://chatgpt.com/?q="+encodeURIComponent(chatPrompt())};
+$("importStory").onclick=()=>{
+  const status=$("importStatus");
+  try{
+    const data=JSON.parse($("storyImport").value);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(data.date)||!Array.isArray(data.pages)||data.pages.length!==5||data.pages.some(p=>!Array.isArray(p)||p.length!==5||p.some(x=>typeof x.sr!=="string"||typeof x.en!=="string"))||!data.title||typeof data.title.sr!=="string"||typeof data.title.en!=="string")throw new Error("Please use the requested format: title plus 5 pages of 5 Serbian/English sentence pairs.");
+    const entry={t:data.title.sr+"|"+data.title.en,p:data.pages.map(page=>page.map(x=>x.sr+"|"+x.en)),level:data.level||"A1"};
+    importedStories[data.date]=entry;localStorage.setItem("importedStories",JSON.stringify(importedStories));
+    sel=Date.parse(data.date+"T00:00:00Z")/86400000;n=0;view=new Date(data.date+"T00:00:00");render();status.textContent="Imported and saved in this browser.";status.style.color="var(--plum)";
+  }catch(err){status.textContent=err.message||"Could not import JSON.";status.style.color="#c0392b"}
+};
+$("exportData").onclick=()=>{
+  const backup={format:"srpski-backup-v1",exportedAt:new Date().toISOString(),stories:importedStories,words};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="srpski-backup-"+isoToday()+".json";a.click();URL.revokeObjectURL(url);
+};
+render();
+</script>
+</body>
+</html>

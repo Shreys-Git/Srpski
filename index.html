@@ -191,6 +191,8 @@ async function render(){
   }catch(e){}
   if(request!==renderRequest)return;
   if(!day){
+    $("finishStory").classList.remove("visible");
+    $("saveStatus").textContent="";
     $("tip").style.display="none";
     $("date").textContent=(sel===today?"Today, ":"")+new Date(sel*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});
     $("page").innerHTML='<h2>No story for this date yet</h2><p>This date does not have a story in the GitHub repository.</p><p><button id="makeMissingStory" class="primary">Generate a story ↗</button></p>';
@@ -442,8 +444,8 @@ The reader will keep pending words locally until they are found in the GitHub vo
 $("finishStory").onclick=()=>{
   if(n!==4||!shown)return;
   const url="https://chatgpt.com/?q="+encodeURIComponent(finishPrompt());
-  const tab=window.open(url,"_blank","noopener,noreferrer");
-  $("saveStatus").textContent=tab?"ChatGPT opened. Keep this reader open until the GitHub commit is confirmed.":"Your browser blocked the new tab. Allow pop-ups and try again.";
+  window.open(url,"_blank","noopener,noreferrer");
+  $("saveStatus").textContent="ChatGPT should open in a new tab. Keep this reader open until the GitHub commit is confirmed; if no tab appears, allow pop-ups and try again.";
 };
 (async()=>{await loadPersistence();render()})();
 </script>

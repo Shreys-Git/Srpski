@@ -290,11 +290,33 @@ function store(){
   try{localStorage.setItem("pendingWords",JSON.stringify(pendingWords))}catch(e){}
   rebuildWords();mark();
 }
+async function fetchPersistenceFile(url,label){
+  try{
+    const response=await fetch(url,{cache:"no-store"});
+    if(response.status===404){
+      console.info(`[persistence] ${label}: file not found (an empty draft file is expected until the first save).`,url);
+      return null;
+    }
+    if(!response.ok){
+      console.warn(`[persistence] ${label}: GitHub returned HTTP ${response.status} ${response.statusText}.`,url);
+      return null;
+    }
+    try{
+      return await response.json();
+    }catch(error){
+      console.error(`[persistence] ${label}: response is not valid JSON.`,error);
+      return null;
+    }
+  }catch(error){
+    console.error(`[persistence] ${label}: network error while fetching GitHub data.`,error);
+    return null;
+  }
+}
 async function loadPersistence(){
   const root="https://raw.githubusercontent.com/Shreys-Git/Srpski/main/";
   const [v,c]=await Promise.all([
-    fetch(root+"vocabulary/saved-words.json",{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null),
-    fetch(root+"calendar/completed-stories.json",{cache:"no-store"}).then(x=>x.ok?x.json():null).catch(()=>null)
+    fetchPersistenceFile(root+"vocabulary/saved-words.json","Saved vocabulary"),
+    fetchPersistenceFile(root+"calendar/completed-stories.json","Completed-stories calendar")
   ]);
   const raw=v&&v.words&&typeof v.words==="object"?v.words:{};
   persistedWords={};

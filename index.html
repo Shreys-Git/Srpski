@@ -219,7 +219,7 @@ function renderStory(day,dateKey){
   const dayNo=today-start+1,left=Math.max(0,75-(today-start)),fin=Object.keys(done).length;
   $("left").textContent=`${left}/75 days` ;
   $("bar").value=left;
-  $("stat").textContent=`Stories finished: ${fin}.`;
+  $("stat").textContent=`Stories finished: ${fin}`;
   shown=day;
   $("page").innerHTML=`<h2 lang="sr">${sr} <small class="en" style="display:inline">(${en})</small></h2>`+day.p[n].map((s,i)=>{
     const [a,b]=s.split("|");

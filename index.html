@@ -320,7 +320,7 @@ After generating the story JSON, use the connected GitHub integration to save it
 4. Do not claim the story was saved unless the GitHub operation succeeds. If GitHub access is unavailable or the commit fails, clearly explain that and provide the JSON so it can be committed manually.
 
 OUTPUT
-Return the complete story only inside one fenced Markdown code block labelled `json`. Do not put any commentary or text before or after the code block. Inside the block, include valid JSON using exactly this schema:
+Return the complete story only inside one fenced Markdown code block labelled json. Do not put any commentary or text before or after the code block. Inside the block, include valid JSON using exactly this schema:
 {"date":"${date}","level":"${level}","title":{"sr":"Serbian title","en":"English title"},"pages":[[{"sr":"Serbian sentence","en":"English translation"}]]}
 Do not include extra keys.`;
 }

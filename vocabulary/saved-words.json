@@ -1,7 +1,7 @@
 {
   "words": {
     "trka": {
-      "meaning": "trka",
+      "meaning": "race",
       "sentence_sr": "Trka je u Srbiji.",
       "sentence_en": "The race is in Serbia.",
       "dates_saved": [
@@ -17,7 +17,7 @@
       ]
     },
     "avionsku": {
-      "meaning": "avionsku",
+      "meaning": "plane (feminine accusative)",
       "sentence_sr": "On kupuje avionsku kartu.",
       "sentence_en": "He buys a plane ticket.",
       "dates_saved": [
@@ -25,7 +25,7 @@
       ]
     },
     "kartu": {
-      "meaning": "kartu",
+      "meaning": "ticket (accusative)",
       "sentence_sr": "On kupuje avionsku kartu.",
       "sentence_en": "He buys a plane ticket.",
       "dates_saved": [
@@ -33,7 +33,7 @@
       ]
     },
     "pakuje": {
-      "meaning": "pakuje",
+      "meaning": "packs",
       "sentence_sr": "U petak pakuje ranac.",
       "sentence_en": "On Friday he packs his backpack.",
       "dates_saved": [
@@ -41,7 +41,7 @@
       ]
     },
     "ranac": {
-      "meaning": "ranac",
+      "meaning": "backpack",
       "sentence_sr": "U petak pakuje ranac.",
       "sentence_en": "On Friday he packs his backpack.",
       "dates_saved": [
@@ -49,7 +49,7 @@
       ]
     },
     "nosi": {
-      "meaning": "nosi",
+      "meaning": "carries; takes",
       "sentence_sr": "Nosi patike, majicu i vodu.",
       "sentence_en": "He takes trainers, a T-shirt, and water.",
       "dates_saved": [
@@ -57,7 +57,7 @@
       ]
     },
     "patike": {
-      "meaning": "patike",
+      "meaning": "trainers; sneakers",
       "sentence_sr": "Nosi patike, majicu i vodu.",
       "sentence_en": "He takes trainers, a T-shirt, and water.",
       "dates_saved": [
@@ -65,7 +65,7 @@
       ]
     },
     "majicu": {
-      "meaning": "majicu",
+      "meaning": "T-shirt (accusative)",
       "sentence_sr": "Nosi patike, majicu i vodu.",
       "sentence_en": "He takes trainers, a T-shirt, and water.",
       "dates_saved": [
@@ -73,7 +73,7 @@
       ]
     },
     "mu": {
-      "meaning": "mu",
+      "meaning": "to him",
       "sentence_sr": "Njegova sestra Ana mu želi srećan put.",
       "sentence_en": "His sister Ana wishes him a safe journey.",
       "dates_saved": [
@@ -81,7 +81,7 @@
       ]
     },
     "put": {
-      "meaning": "put",
+      "meaning": "journey; trip",
       "sentence_sr": "Marko prvi put ide u Srbiju.",
       "sentence_en": "Marko is going to Serbia for the first time.",
       "dates_saved": [
@@ -89,7 +89,7 @@
       ]
     },
     "stiže": {
-      "meaning": "stiže",
+      "meaning": "arrives",
       "sentence_sr": "U subotu stiže u Beograd.",
       "sentence_en": "On Saturday he arrives in Belgrade.",
       "dates_saved": [
@@ -97,7 +97,7 @@
       ]
     },
     "zatim": {
-      "meaning": "zatim",
+      "meaning": "then",
       "sentence_sr": "Zatim šeta pored reke.",
       "sentence_en": "Then he walks beside the river.",
       "dates_saved": [
@@ -105,7 +105,7 @@
       ]
     },
     "šeta": {
-      "meaning": "šeta",
+      "meaning": "walks",
       "sentence_sr": "Zatim šeta pored reke.",
       "sentence_en": "Then he walks beside the river.",
       "dates_saved": [
@@ -113,7 +113,7 @@
       ]
     },
     "pored": {
-      "meaning": "next to",
+      "meaning": "beside; next to",
       "sentence_sr": "Zatim šeta pored reke.",
       "sentence_en": "Then he walks beside the river.",
       "dates_saved": [
@@ -121,7 +121,7 @@
       ]
     },
     "reke": {
-      "meaning": "reke",
+      "meaning": "river (genitive)",
       "sentence_sr": "Zatim šeta pored reke.",
       "sentence_en": "Then he walks beside the river.",
       "dates_saved": [
@@ -129,7 +129,7 @@
       ]
     },
     "uveče": {
-      "meaning": "uveče",
+      "meaning": "in the evening",
       "sentence_sr": "Uveče jede supu i hleb.",
       "sentence_en": "In the evening he eats soup and bread.",
       "dates_saved": [
@@ -145,7 +145,7 @@
       ]
     },
     "supu": {
-      "meaning": "supu",
+      "meaning": "soup (accusative)",
       "sentence_sr": "Uveče jede supu i hleb.",
       "sentence_en": "In the evening he eats soup and bread.",
       "dates_saved": [
@@ -153,7 +153,7 @@
       ]
     },
     "nedelju": {
-      "meaning": "nedelju",
+      "meaning": "Sunday (accusative)",
       "sentence_sr": "U nedelju rano ustaje.",
       "sentence_en": "On Sunday he gets up early.",
       "dates_saved": [
@@ -161,7 +161,7 @@
       ]
     },
     "rano": {
-      "meaning": "rano",
+      "meaning": "early",
       "sentence_sr": "U nedelju rano ustaje.",
       "sentence_en": "On Sunday he gets up early.",
       "dates_saved": [
@@ -169,7 +169,7 @@
       ]
     },
     "ustaje": {
-      "meaning": "ustaje",
+      "meaning": "gets up",
       "sentence_sr": "U nedelju rano ustaje.",
       "sentence_en": "On Sunday he gets up early.",
       "dates_saved": [
@@ -177,7 +177,7 @@
       ]
     },
     "oblači": {
-      "meaning": "oblači",
+      "meaning": "puts on; gets dressed in",
       "sentence_sr": "Oblači plavu majicu i nove patike.",
       "sentence_en": "He puts on a blue T-shirt and new trainers.",
       "dates_saved": [
@@ -185,7 +185,7 @@
       ]
     },
     "ljudi": {
-      "meaning": "ljudi",
+      "meaning": "people (genitive plural)",
       "sentence_sr": "Na startu vidi mnogo ljudi.",
       "sentence_en": "At the starting line he sees many people.",
       "dates_saved": [
@@ -201,7 +201,7 @@
       ]
     },
     "srećno": {
-      "meaning": "srećno",
+      "meaning": "good luck",
       "sentence_sr": "Jedan čovek mu kaže: „Srećno!”",
       "sentence_en": "A man says to him, “Good luck!”",
       "dates_saved": [
@@ -209,7 +209,7 @@
       ]
     },
     "počinje": {
-      "meaning": "počinje",
+      "meaning": "begins; starts",
       "sentence_sr": "Marko počinje trku polako.",
       "sentence_en": "Marko starts the race slowly.",
       "dates_saved": [
@@ -217,7 +217,7 @@
       ]
     },
     "polako": {
-      "meaning": "polako",
+      "meaning": "slowly",
       "sentence_sr": "Marko počinje trku polako.",
       "sentence_en": "Marko starts the race slowly.",
       "dates_saved": [
@@ -225,7 +225,7 @@
       ]
     },
     "kroz": {
-      "meaning": "kroz",
+      "meaning": "through",
       "sentence_sr": "Trči kroz grad i pored parka.",
       "sentence_en": "He runs through the city and beside the park.",
       "dates_saved": [
@@ -233,7 +233,7 @@
       ]
     },
     "posle": {
-      "meaning": "posle",
+      "meaning": "after",
       "sentence_sr": "Posle deset kilometara umoran je, ali srećan.",
       "sentence_en": "After ten kilometres he is tired but happy.",
       "dates_saved": [
@@ -241,7 +241,7 @@
       ]
     },
     "umoran": {
-      "meaning": "umoran",
+      "meaning": "tired",
       "sentence_sr": "Posle deset kilometara umoran je, ali srećan.",
       "sentence_en": "After ten kilometres he is tired but happy.",
       "dates_saved": [
@@ -249,7 +249,7 @@
       ]
     },
     "nastavlja": {
-      "meaning": "nastavlja",
+      "meaning": "continues",
       "sentence_sr": "Pije vodu i nastavlja da trči.",
       "sentence_en": "He drinks water and keeps running.",
       "dates_saved": [
@@ -257,7 +257,7 @@
       ]
     },
     "čekaju": {
-      "meaning": "čekaju",
+      "meaning": "wait for",
       "sentence_sr": "Na cilju ga čekaju novi prijatelji.",
       "sentence_en": "At the finish, new friends are waiting for him.",
       "dates_saved": [
@@ -265,7 +265,7 @@
       ]
     },
     "cilju": {
-      "meaning": "cilju",
+      "meaning": "finish (locative)",
       "sentence_sr": "Na cilju ga čekaju novi prijatelji.",
       "sentence_en": "At the finish, new friends are waiting for him.",
       "dates_saved": [
@@ -273,7 +273,7 @@
       ]
     },
     "ga": {
-      "meaning": "ga",
+      "meaning": "him",
       "sentence_sr": "Na cilju ga čekaju novi prijatelji.",
       "sentence_en": "At the finish, new friends are waiting for him.",
       "dates_saved": [
@@ -281,7 +281,7 @@
       ]
     },
     "završava": {
-      "meaning": "završava",
+      "meaning": "finishes",
       "sentence_sr": "Marko završava trku i ponosan je.",
       "sentence_en": "Marko finishes the race and is proud.",
       "dates_saved": [
@@ -289,7 +289,7 @@
       ]
     },
     "ponosan": {
-      "meaning": "ponosan",
+      "meaning": "proud",
       "sentence_sr": "Marko završava trku i ponosan je.",
       "sentence_en": "Marko finishes the race and is proud.",
       "dates_saved": [

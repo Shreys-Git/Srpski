@@ -217,9 +217,9 @@ function renderStory(day,dateKey){
   $("date").textContent=(sel==today?"Today, ":"")+new Date(sel*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});
   calendar();
   const dayNo=today-start+1,left=Math.max(0,75-(today-start)),fin=Object.keys(done).length;
-  $("left").textContent=`${day.level||"A1"}: ${left} ${left==1?"day":"days"} left`;
-  $("bar").value=Math.min(75,dayNo);
-  $("stat").textContent=`${left?`Day ${dayNo} of 75`:"75 days complete"}. Stories finished: ${fin}.`;
+  $("left").textContent=`${left}/75 days` ;
+  $("bar").value=left;
+  $("stat").textContent=`Stories finished: ${fin}.`;
   shown=day;
   $("page").innerHTML=`<h2 lang="sr">${sr} <small class="en" style="display:inline">(${en})</small></h2>`+day.p[n].map((s,i)=>{
     const [a,b]=s.split("|");

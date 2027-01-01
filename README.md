@@ -19,7 +19,7 @@ A story contains a title and exactly five pages, each with five Serbian sentence
 
 The browser stores imported stories, saved words, progress, and theme locally. This survives normal browser restarts on the same browser/device, but it is not cross-device storage and can be cleared with browser data.
 
-Use **Export backup** to download a JSON snapshot containing imported stories and saved vocabulary. To preserve it in GitHub, commit the exported file to `backups/` (for example, `backups/srpski-backup-YYYY-MM-DD.json`) using the GitHub website. The app does not currently write to GitHub directly.
+Use **Export backup** to download a JSON snapshot containing imported stories and saved vocabulary. To preserve it in GitHub without adding a backend: open **Actions → Deploy site and optionally save a browser backup → Run workflow**, paste the full exported JSON into the optional **backup_json** field, and run it. The workflow validates the JSON and commits it as `backups/browser-backup.json`. You can also commit the downloaded file manually. The page itself does not write to GitHub directly.
 
 ## Why there is no automatic daily GitHub sync
 

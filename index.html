@@ -266,8 +266,8 @@ function calendar(){
   g.innerHTML=["Mo","Tu","We","Th","Fr","Sa","Su"].map(x=>`<span>${x}</span>`).join("")+"<span></span>".repeat((new Date(y,m,1).getDay()+6)%7);
   for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
     const k=num(new Date(y,m,i)),b=document.createElement("button");
-    b.textContent=i;b.disabled=k<start||k>today;
-    b.className=done[k]?"done":"";b.setAttribute("aria-pressed",k==sel);
+    b.textContent=done[k]&&typeof done[k]==="string"?done[k]:i;b.disabled=k<start||k>today;
+    b.className=done[k]?"done":"";if(done[k])b.setAttribute("aria-label",`Day ${i}, completed at level ${typeof done[k]==="string"?done[k]:"unknown"}`);b.setAttribute("aria-pressed",k==sel);
     b.onclick=()=>{sel=k;n=0;toggle(false);render()};
     g.append(b);
   }
@@ -308,7 +308,10 @@ async function loadPersistence(){
   }
   const completed=c&&c.completed&&typeof c.completed==="object"?c.completed:{};
   done={};
-  for(const date of Object.keys(completed))done[num(new Date(date+"T00:00:00Z"))]=1;
+  for(const [date,entry] of Object.entries(completed)){
+    const level=entry&&typeof entry.level==="string"?entry.level.toUpperCase():"";
+    done[num(new Date(date+"T00:00:00Z"))]=level||true;
+  }
   rebuildWords();
   store();
 }
@@ -489,6 +492,12 @@ window.addEventListener("focus",async()=>{
   if(!$("wordsView").hidden)list();
   calendar();
   $("calbtn").classList.toggle("done",!!done[sel]);
+});
+window.addEventListener("beforeunload",e=>{
+  if(shown&&n===4&&!done[sel]){
+    e.preventDefault();
+    e.returnValue="";
+  }
 });
 </script>
 </body>

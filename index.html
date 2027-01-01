@@ -274,6 +274,10 @@ async function loadPersistence(){
     pendingWords=JSON.parse(localStorage.getItem("pendingWords"))||JSON.parse(localStorage.getItem("words"))||{};
   }catch(e){pendingWords={};}
   for(const k of Object.keys(persistedWords))delete pendingWords[k];
+  if(c&&typeof c.start_date==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(c.start_date)){
+    start=num(new Date(c.start_date+"T00:00:00Z"));
+    try{localStorage.setItem("start",String(start*864e5))}catch(e){}
+  }
   const completed=c&&c.completed&&typeof c.completed==="object"?c.completed:{};
   done={};
   for(const date of Object.keys(completed))done[num(new Date(date+"T00:00:00Z"))]=1;
@@ -424,7 +428,7 @@ function finishPrompt(){
     meaning:v.m||k,sentence_sr:v.sr||"",sentence_en:v.en||"",
     dates_saved:(v.d||[sel]).map(x=>new Date(x*864e5).toISOString().slice(0,10))
   }]));
-  const payload={story:{date:dateKey,level,title_sr:title[0]||"",title_en:title[1]||""},new_words:submitted};
+  const payload={story:{date:dateKey,level,title_sr:title[0]||"",title_en:title[1]||""},calendar_start_date:new Date(start*864e5).toISOString().slice(0,10),new_words:submitted};
   return `Update the learning progress files in the GitHub repository Shreys-Git/Srpski, branch main.
 
 This is a Finish & Save request from the Serbian story reader. The story has been completed:
@@ -435,7 +439,7 @@ ${JSON.stringify(payload.new_words,null,2)}
 
 REQUIRED CHANGES
 1. Update vocabulary/saved-words.json. If it does not exist, create it with schema {"words":{}}. Merge every submitted word into the existing "words" object. Use the Serbian word (lowercase) as the key. Store each entry with "meaning", "sentence_sr", "sentence_en", and "dates_saved" (an array of YYYY-MM-DD strings). Preserve all existing words and dates. Never delete or overwrite an existing saved word; if a word already exists, preserve its existing entry and only add a missing date if appropriate.
-2. Update calendar/completed-stories.json. If it does not exist, create it with schema {"completed":{}}. Add or update the entry for ${dateKey} under "completed", recording "level", "title_sr", and "title_en". Preserve every other calendar entry. Completing the same date again must not create a duplicate.
+2. Update calendar/completed-stories.json. If it does not exist, create it with schema {"start_date":"YYYY-MM-DD","completed":{}}. If "start_date" is missing, set it to the submitted calendar_start_date; otherwise preserve the existing start_date. Add or update the entry for ${dateKey} under "completed", recording "level", "title_sr", and "title_en". Preserve every other calendar entry. Completing the same date again must not create a duplicate.
 3. Commit BOTH file changes to main. Prefer one Git commit containing both files. For each existing file, fetch its current SHA before updating; create missing files. If a SHA conflict occurs, fetch the latest file, merge again, and retry.
 4. Do not delete vocabulary entries. Only add vocabulary and record this completed story.
 5. Confirm success only after GitHub reports the commit succeeded. Return the commit link and list the files changed. If a write fails, explain that no successful save is confirmed and do not claim the session was saved.

@@ -14,7 +14,21 @@ html{scroll-padding-top:env(safe-area-inset-top,0)}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Literata,Georgia,serif}
 main{max-width:38rem;margin:auto;padding:1.5rem 1rem 3rem}
 h1{color:var(--plum);font-size:2rem;margin:0}
-p.sub{color:var(--soft);margin:.25rem 0 1.25rem}
+p.sub{color:var(--soft);margin:0;font: .95rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.story-intro{display:flex;align-items:flex-start;gap:.85rem;margin:.75rem 0 1.35rem;padding:.9rem 1rem;background:var(--page);border:1px solid var(--dot);border-radius:.65rem;box-shadow:0 2px 10px var(--dot)}
+.level-tag{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:2.55rem;min-height:2.25rem;padding:0 .45rem;border-radius:.35rem;font:800 .85rem/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.035em}
+.level-a1{background:#dff2e3;color:#245c35}
+.level-a2{background:#a9dcb5;color:#174b2b}
+.level-b1{background:#ffe3bf;color:#75410f}
+.level-b2{background:#d98b45;color:#40220a}
+:root[data-theme=dark] .level-a1{background:#254b32;color:#d9f4df}
+:root[data-theme=dark] .level-a2{background:#316b43;color:#e0f7e5}
+:root[data-theme=dark] .level-b1{background:#70451f;color:#ffebd1}
+:root[data-theme=dark] .level-b2{background:#985b2b;color:#fff0dc}
+.intro-copy{min-width:0;padding-top:.05rem}
+.intro-copy p{margin:0}
+.intro-copy .intro-lead{color:var(--ink);font-weight:650;margin-bottom:.15rem}
+@media(max-width:420px){.story-intro{gap:.65rem;padding:.8rem}.level-tag{min-width:2.35rem;min-height:2.1rem}}
 button{font:inherit;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:.3rem;padding:.4rem .8rem;cursor:pointer}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,.s:focus-visible,.w:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
@@ -134,7 +148,7 @@ button.done,button.done[aria-pressed=true]{background:#1f7a45;border-color:#1f7a
 </section>
 </div></dialog>
 <section id="track"><h2 id="left"></h2><progress id="bar" max="75" aria-labelledby="left"></progress><div id="stat"></div></section>
-<p class="sub">Level A1. Point at or tap a word to see its meaning and save it. Press EN to translate a whole sentence.</p>
+<section class="story-intro" aria-label="Story level and reading guide"><span class="level-tag level-b2" aria-label="CEFR level B2">B2</span><div class="intro-copy"><p class="intro-lead">Read, explore, and build your Serbian.</p><p class="sub">Tap any word to see its meaning and save it to your vocabulary. Select <strong>EN</strong> to reveal the English translation of a sentence.</p></div></section>
 <dialog id="cal" aria-label="Calendar"><div class="box"><div class="row"><button id="pm" aria-label="Previous month">‹</button><strong id="month"></strong><button id="nm" aria-label="Next month">›</button></div><div id="grid"></div><p><button id="close">Close</button></p></div></dialog>
 <div id="date"></div>
 <article id="page" aria-live="polite"></article>

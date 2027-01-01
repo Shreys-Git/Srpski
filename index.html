@@ -286,8 +286,8 @@ function tip(e){
   if(t.contains(e.target)){clearTimeout(timer);return}
   if(!w){
     clearTimeout(timer);
-    if(e.type=="click"){t.classList.remove("visible");t.style.display="none"}
-    else hideTip();
+    if(e.type=="click"){hideTip()}
+    else timer=setTimeout(hideTip,700);
     return;
   }
   clearTimeout(timer);

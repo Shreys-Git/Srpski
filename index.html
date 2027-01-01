@@ -322,7 +322,8 @@ function tab(w){
 $("tabStory").onclick=()=>tab(false);
 $("tabWords").onclick=()=>tab(true);
 $("list").onclick=e=>{
-  const k=e.target.dataset.k;
+  const remove=e.target.closest(".del");
+  const k=remove&&remove.dataset.k;
   if(k&&!persistedWords[k]){delete pendingWords[k];store();list()}
   const b=e.target.closest(".show");
   if(b){

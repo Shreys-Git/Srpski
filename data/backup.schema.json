@@ -1,0 +1,25 @@
+{
+  "format": "srpski-backup-v1",
+  "exportedAt": "ISO-8601 timestamp",
+  "stories": {
+    "YYYY-MM-DD": {
+      "t": "Serbian title|English title",
+      "p": [
+        [
+          "Serbian sentence.|English translation."
+        ]
+      ],
+      "level": "A1"
+    }
+  },
+  "words": {
+    "reč": {
+      "m": "meaning",
+      "sr": "sentence",
+      "en": "translation",
+      "d": [
+        0
+      ]
+    }
+  }
+}

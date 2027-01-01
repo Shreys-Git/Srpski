@@ -54,7 +54,9 @@ jobs:
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: |
+            index.html
+            data/backup.schema.json
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

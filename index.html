@@ -249,7 +249,7 @@ function renderStory(day,dateKey){
   $("bar").value=left;
   $("stat").textContent=`Stories finished: ${fin}`;
   shown=day;
-  $("page").innerHTML=`<header class="story-heading"><h2 lang="sr">${sr}</h2><p class="title-en" lang="en">${en}</p></header>`+day.p[n].map((s,i)=>{
+  $("page").innerHTML=`<div class="story-heading"><h2 lang="sr">${sr}</h2><p class="title-en" lang="en">${en}</p></div>`+day.p[n].map((s,i)=>{
     const [a,b]=s.split("|");
     return `<div class="s" data-i="${i}"><span lang="sr">${a.replace(/\p{L}+/gu,w=>`<span class="w" tabindex="0" data-w="${w.toLowerCase()}">${w}</span>`)}</span><button class="tr" aria-label="Translate sentence" aria-expanded="false">EN</button><span class="en">${b}</span></div>`;
   }).join("");

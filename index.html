@@ -276,9 +276,10 @@ $("page").addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.matches(".w")){cur=e.target;save()}});
 function hideTip(){
+  clearTimeout(timer);
   const t=$("tip");
   t.classList.remove("visible");
-  timer=setTimeout(()=>{t.style.display="none"},110);
+  t.style.display="none";
 }
 function tip(e){
   const w=e.target.closest(".w"),t=$("tip");

@@ -11,8 +11,8 @@
 <meta name="claude:search" content="A daily Serbian reader for beginners at A1 level. Read a short five-page story and hover or tap words to see English translations. Looks like pages of a small book. A graded reader for learning Serbian.">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3f7fd;--page:#ffffff;--ink:#2d3756;--soft:#626d8c;--plum:#3d5bc4;--mark:#ffe8a0;--dot:rgba(61,91,196,.11);box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#121725;--page:#1b2236;--ink:#e5e9f6;--soft:#a5aec9;--plum:#a8baff;--mark:#574a1c;--dot:rgba(168,186,255,.09)}
+:root{color-scheme:light;--bg:#f3f7fd;--page:#ffffff;--ink:#2d3756;--soft:#626d8c;--plum:#3d5bc4;--mark:#ffe8a0;--dot:rgba(61,91,196,.11);--danger:#b94e5b;--danger-bg:rgba(185,78,91,.1);box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121725;--page:#1b2236;--ink:#e5e9f6;--soft:#a5aec9;--plum:#a8baff;--mark:#574a1c;--dot:rgba(168,186,255,.09);--danger:#e58a94;--danger-bg:rgba(229,138,148,.12)}
 body{background-image:radial-gradient(var(--dot) 1px,transparent 1.5px);background-size:14px 14px}
 html{scroll-padding-top:env(safe-area-inset-top,0)}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Literata,Georgia,serif}
@@ -63,8 +63,10 @@ button.tr{font-size:.75rem;padding:0 .4rem;margin-left:.5rem;color:var(--soft);v
 .card p{margin:.6rem 0 0;font-size:1.1rem}
 .card small{display:block;color:var(--soft)}
 .card mark{background:var(--mark);color:inherit;border-radius:.2rem}
-.del{position:absolute;top:.75rem;right:.75rem;display:flex;padding:.4rem;border:0;color:var(--soft)}
-.del:hover{color:#c0392b}
+.del{position:absolute;top:.75rem;right:.75rem;display:flex;padding:.4rem;border:0;color:var(--danger);background:var(--danger-bg)}
+.del:hover{color:var(--danger);background:var(--danger-bg);filter:brightness(.94)}
+#closeCreate{color:var(--danger);border-color:var(--danger);background:var(--danger-bg)}
+#closeCreate:hover{background:var(--danger-bg);filter:brightness(.94)}
 .del svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2;pointer-events:none}
 .show{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;border:0;border-radius:2rem;padding:.4rem .9rem;color:var(--plum);background:var(--dot)}
 .show[aria-expanded=true]{background:var(--plum);color:var(--page)}
@@ -132,7 +134,7 @@ button.done,button.done[aria-pressed=true]{background:#1f7a45;border-color:#1f7a
 .creator h2{margin:0 0 .75rem;color:var(--plum)}
 .creator label{display:block;font-size:.9rem;font-weight:700;margin:.5rem 0;color:var(--soft)}
 .creator input,.creator select,.creator textarea{display:block;width:100%;box-sizing:border-box;margin-top:.25rem;padding:.65rem;border:1px solid var(--soft);border-radius:.4rem;background:var(--bg);color:var(--ink);font:inherit}
-.creator select{min-height:2.75rem;padding:.45rem .55rem}
+.creator select{min-height:2.75rem;padding:.65rem .75rem}
 .creategrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 .creator textarea{resize:vertical}
 .creator .primary{background:var(--plum);color:white;border-color:var(--plum);margin:.5rem 0}
@@ -156,7 +158,7 @@ button.done,button.done[aria-pressed=true]{background:#1f7a45;border-color:#1f7a
     <label>Difficulty<select id="storyLevel"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
   </div>
   <label>Optional story prompt<textarea id="storyPrompt" rows="2" placeholder="e.g. Someone misses a train in Novi Sad and meets a helpful stranger…"></textarea></label>
-  <button id="generate" class="primary">Open ChatGPT to generate story ↗</button>
+  <button id="generate" class="primary">Generate</button>
 </section>
 </div></dialog>
 <section id="track"><h2 id="left"></h2><progress id="bar" max="75" aria-labelledby="left"></progress><div id="stat"></div></section>

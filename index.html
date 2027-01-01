@@ -180,6 +180,7 @@ const dict={};
 "parku:park|zelen:green|vreme:weather|lepo:nice|sunce:sun|sija:shines|šetaju:they walk|trči:runs|deca:children|igraju:they play|gde:where|pita:asks|vidi:sees|pored:next to|kafića:café|on:he|jede:eats|sendvič:sandwich|nije:is not|njegov:his|izvinite:sorry, excuse me|čovek:man|smeje:laughs|nema:there is no|problema:problem|gladan:hungry (male)")
 .concat("|prvi:first|stanu:flat|ni:either, nor|moram:I must|prodavnici:shop|radi:works|jedan:one, a|koliko:how much|košta:costs|pitam:I ask|dvesta:two hundred|dinara:dinars|imam:I have|novac:money|prijatan:pleasant|opet:again|jedem:I eat|pijem:I drink|više:more (any more)|nisam:I am not|novi:new|ona:she|otvara:opens|vrata:door|vaš:your|a:and, but|ovo:this|odmah:at once|ulazi:comes in|stan:flat|hoćete:you want|piju:they drink|volite:you like|govorite:you speak|učim:I study|svaki:every|sutra:tomorrow|sa:with|nama:us|rado:gladly|vidimo:we see|novog:new|druga:friend|nedelja:Sunday|idu:they go|ide:goes|njima:them|igra:plays|priča:talks|o:about|gradu:city|sluša:listens|uči:learns|nove:new|reči:words|zove:calls|dolazi:comes|oni:they|traže:they look for|po:around|vas:you|kupuje:buys|za:for|čoveka:man|spava:sleeps|sede:they sit|sok:juice")
 .split("|").forEach(x=>{const i=x.indexOf(":");dict[x.slice(0,i)]=x.slice(i+1)});
+let storyDict={...dict};
 
 const $=id=>document.getElementById(id);
 function theme(t){
@@ -211,7 +212,7 @@ async function render(){
       if(!response.ok)continue;
       const data=await response.json();
       if(data.date===dateKey&&Array.isArray(data.pages)&&data.pages.length===5&&data.pages.every(p=>Array.isArray(p)&&p.length===5&&p.every(s=>typeof s.sr==="string"&&typeof s.en==="string"))&&data.title&&typeof data.title.sr==="string"&&typeof data.title.en==="string"){
-        day={t:data.title.sr+"|"+data.title.en,p:data.pages.map(p=>p.map(s=>s.sr+"|"+s.en)),level:data.level||level};
+        day={t:data.title.sr+"|"+data.title.en,p:data.pages.map(p=>p.map(s=>s.sr+"|"+s.en)),level:data.level||level,vocabulary:data.vocabulary&&typeof data.vocabulary==="object"?data.vocabulary:{}};
         break;
       }
     }catch(e){}
@@ -240,6 +241,7 @@ async function render(){
 function renderStory(day,dateKey){
   $("tip").style.display="none";
   const [sr,en]=day.t.split("|");
+  storyDict={...dict,...day.vocabulary};
   $("calbtn").classList.toggle("done",!!done[sel]);
   $("date").textContent=(sel==today?"Today, ":"")+new Date(sel*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});
   const level=(day.level||"A1").toUpperCase();
@@ -389,7 +391,7 @@ function tip(e){
   }
   clearTimeout(timer);
   cur=w;
-  const meaning=dict[w.dataset.w]||w.dataset.w;
+  const meaning=storyDict[w.dataset.w]||w.dataset.w;
   let label=t.querySelector(".meaning");
   let saveButton=t.querySelector("button");
   if(!label){
@@ -428,6 +430,7 @@ STORY REQUIREMENTS
 - Match vocabulary, grammar, sentence length and complexity to CEFR ${level}.
 - Write exactly 5 pages, with exactly 5 sentence objects on each page.
 - Every sentence object must have a natural Serbian sentence in "sr" and its accurate English translation in "en".
+- Include a top-level "vocabulary" object mapping EVERY distinct Serbian word form used in the story (including inflected forms) to a concise, accurate English meaning. Use lowercase Serbian Latin-script word forms as keys, without punctuation. Example: "dečak":"boy", "grada":"town (genitive)". Do not omit words or use Serbian as the meaning.
 - Provide an original Serbian and English title.
 - ${prompt?`Story idea: ${prompt}`:`Choose an engaging everyday-life topic suitable for ${level}.`}
 
@@ -440,7 +443,7 @@ After generating the story JSON, use the connected GitHub integration to save it
 
 OUTPUT
 Return the complete story only inside one fenced Markdown code block labelled json. Do not put any commentary or text before or after the code block. Inside the block, include valid JSON using exactly this schema:
-{"date":"${date}","level":"${level}","title":{"sr":"Serbian title","en":"English title"},"pages":[[{"sr":"Serbian sentence","en":"English translation"}]]}
+{"date":"${date}","level":"${level}","title":{"sr":"Serbian title","en":"English title"},"pages":[[{"sr":"Serbian sentence","en":"English translation"}]],"vocabulary":{"serbian_word_form":"English meaning"}}
 Do not include extra keys.`;
 }
 $("generate").onclick=()=>{

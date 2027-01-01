@@ -194,7 +194,22 @@ async function render(){
     }
   }catch(e){}
   if(request!==renderRequest)return;
-  day=day||importedStories[dateKey]||days[Math.max(0,sel-start)%days.length];
+  if(!day){
+    $("tip").style.display="none";
+    $("date").textContent=(sel===today?"Today, ":"")+new Date(sel*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});
+    $("page").innerHTML='<h2>No story for this date yet</h2><p>This date does not have a story in the GitHub repository.</p><p><button id="makeMissingStory" class="primary">Generate a story ↗</button></p>';
+    $("makeMissingStory").onclick=()=>{$("storyDate").value=dateKey;$("createDialog").showModal()};
+    $("num").innerHTML="";
+    $("num").setAttribute("aria-label","No story available");
+    $("prev").disabled=true;$("next").disabled=true;
+    $("all").hidden=true;
+    $("left").textContent="No story available";
+    $("bar").value=0;$("stat").textContent="Generate a story to add one to GitHub.";
+    $("calbtn").classList.remove("done");
+    calendar();
+    return;
+  }
+  $("all").hidden=false;
   renderStory(day,dateKey);
 }
 function renderStory(day,dateKey){

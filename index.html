@@ -20,11 +20,11 @@ p.sub{color:var(--soft);margin:0;font: .95rem/1.55 system-ui,-apple-system,Blink
 .level-a1{background:#dff2e3;color:#245c35}
 .level-a2{background:#a9dcb5;color:#174b2b}
 .level-b1{background:#ffe3bf;color:#75410f}
-.level-b2{background:#d98b45;color:#40220a}
+.level-b2{background:#d98b45;color:#40220a}\n.level-other{background:#e5e7eb;color:#374151}
 :root[data-theme=dark] .level-a1{background:#254b32;color:#d9f4df}
 :root[data-theme=dark] .level-a2{background:#316b43;color:#e0f7e5}
 :root[data-theme=dark] .level-b1{background:#70451f;color:#ffebd1}
-:root[data-theme=dark] .level-b2{background:#985b2b;color:#fff0dc}
+:root[data-theme=dark] .level-b2{background:#985b2b;color:#fff0dc}\n:root[data-theme=dark] .level-other{background:#374151;color:#f3f4f6}
 .intro-copy{min-width:0;padding-top:.05rem}
 .intro-copy p{margin:0}
 .intro-copy .intro-lead{color:var(--ink);font-weight:650;margin-bottom:.15rem}
@@ -148,7 +148,7 @@ button.done,button.done[aria-pressed=true]{background:#1f7a45;border-color:#1f7a
 </section>
 </div></dialog>
 <section id="track"><h2 id="left"></h2><progress id="bar" max="75" aria-labelledby="left"></progress><div id="stat"></div></section>
-<section class="story-intro" aria-label="Story level and reading guide"><span class="level-tag level-b2" aria-label="CEFR level B2">B2</span><div class="intro-copy"><p class="intro-lead">Read, explore, and build your Serbian.</p><p class="sub">Tap any word to see its meaning and save it to your vocabulary. Select <strong>EN</strong> to reveal the English translation of a sentence.</p></div></section>
+<section class="story-intro" aria-label="Story level and reading guide"><span id="storyLevelTag" class="level-tag level-other" aria-label="Story CEFR level">A1</span><div class="intro-copy"><p class="intro-lead">Read, explore, and build your Serbian.</p><p class="sub">Tap any word to see its meaning and save it to your vocabulary. Select <strong>EN</strong> to reveal the English translation of a sentence.</p></div></section>
 <dialog id="cal" aria-label="Calendar"><div class="box"><div class="row"><button id="pm" aria-label="Previous month">‹</button><strong id="month"></strong><button id="nm" aria-label="Next month">›</button></div><div id="grid"></div><p><button id="close">Close</button></p></div></dialog>
 <div id="date"></div>
 <article id="page" aria-live="polite"></article>
@@ -194,15 +194,17 @@ async function render(){
   const request=++renderRequest;
   const dateKey=new Date(sel*864e5).toISOString().slice(0,10);
   let day=null;
-  try{
-    const response=await fetch(`https://raw.githubusercontent.com/Shreys-Git/Srpski/main/stories/A1/${dateKey}.json`,{cache:"no-store"});
-    if(response.ok){
+  for(const level of ["A1","A2","B1","B2","C1","C2"]){
+    try{
+      const response=await fetch(`https://raw.githubusercontent.com/Shreys-Git/Srpski/main/stories/${level}/${dateKey}.json`,{cache:"no-store"});
+      if(!response.ok)continue;
       const data=await response.json();
       if(data.date===dateKey&&Array.isArray(data.pages)&&data.pages.length===5&&data.pages.every(p=>Array.isArray(p)&&p.length===5&&p.every(s=>typeof s.sr==="string"&&typeof s.en==="string"))&&data.title&&typeof data.title.sr==="string"&&typeof data.title.en==="string"){
-        day={t:data.title.sr+"|"+data.title.en,p:data.pages.map(p=>p.map(s=>s.sr+"|"+s.en)),level:data.level||"A1"};
+        day={t:data.title.sr+"|"+data.title.en,p:data.pages.map(p=>p.map(s=>s.sr+"|"+s.en)),level:data.level||level};
+        break;
       }
-    }
-  }catch(e){}
+    }catch(e){}
+  }
   if(request!==renderRequest)return;
   if(!day){
     $("finishStory").classList.remove("visible");
@@ -229,6 +231,12 @@ function renderStory(day,dateKey){
   const [sr,en]=day.t.split("|");
   $("calbtn").classList.toggle("done",!!done[sel]);
   $("date").textContent=(sel==today?"Today, ":"")+new Date(sel*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});
+  const level=(day.level||"A1").toUpperCase();
+  const levelClass={A1:"level-a1",A2:"level-a2",B1:"level-b1",B2:"level-b2"}[level]||"level-other";
+  const levelTag=$("storyLevelTag");
+  levelTag.textContent=level;
+  levelTag.className="level-tag "+levelClass;
+  levelTag.setAttribute("aria-label","CEFR level "+level);
   calendar();
   const dayNo=today-start+1,left=Math.max(0,75-(today-start)),fin=Object.keys(done).length;
   $("left").textContent=`${left}/75 days` ;

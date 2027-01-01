@@ -1,12 +1,17 @@
-name: Deploy static site to GitHub Pages
+name: Deploy site and optionally save a browser backup
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      backup_json:
+        description: "Optional JSON from the site's Export backup button (leave blank to deploy only)"
+        required: false
+        type: string
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -15,7 +20,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  save-backup:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.backup_json != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate and save backup
+        env:
+          BACKUP_JSON: ${{ inputs.backup_json }}
+        run: |
+          mkdir -p backups
+          printf '%s' "$BACKUP_JSON" > backups/browser-backup.json
+          python -m json.tool backups/browser-backup.json > /dev/null
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backups/browser-backup.json
+          git commit -m "Save browser story and vocabulary backup" || echo "No backup changes to save"
+          git push
+
   deploy:
+    needs: [save-backup]
+    if: ${{ always() && needs.save-backup.result != 'failure' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

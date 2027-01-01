@@ -274,7 +274,7 @@ async function loadPersistence(){
     pendingWords=JSON.parse(localStorage.getItem("pendingWords"))||JSON.parse(localStorage.getItem("words"))||{};
   }catch(e){pendingWords={};}
   for(const k of Object.keys(persistedWords))delete pendingWords[k];
-  if(c&&typeof c.start_date==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(c.start_date)){
+  if(c&&typeof c.start_date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(c.start_date)){
     start=num(new Date(c.start_date+"T00:00:00Z"));
     try{localStorage.setItem("start",String(start*864e5))}catch(e){}
   }

@@ -179,10 +179,27 @@ try{
   done=JSON.parse(localStorage.getItem("done"))||{};
 }catch(e){}
 
-function render(){
-  $("tip").style.display="none";
+let renderRequest=0;
+async function render(){
+  const request=++renderRequest;
   const dateKey=new Date(sel*864e5).toISOString().slice(0,10);
-  const day=importedStories[dateKey]||days[Math.max(0,sel-start)%days.length],[sr,en]=day.t.split("|");
+  let day=null;
+  try{
+    const response=await fetch(`https://raw.githubusercontent.com/Shreys-Git/Srpski/main/stories/A1/${dateKey}.json`,{cache:"no-store"});
+    if(response.ok){
+      const data=await response.json();
+      if(data.date===dateKey&&Array.isArray(data.pages)&&data.pages.length===5&&data.pages.every(p=>Array.isArray(p)&&p.length===5&&p.every(s=>typeof s.sr==="string"&&typeof s.en==="string"))&&data.title&&typeof data.title.sr==="string"&&typeof data.title.en==="string"){
+        day={t:data.title.sr+"|"+data.title.en,p:data.pages.map(p=>p.map(s=>s.sr+"|"+s.en)),level:data.level||"A1"};
+      }
+    }
+  }catch(e){}
+  if(request!==renderRequest)return;
+  day=day||importedStories[dateKey]||days[Math.max(0,sel-start)%days.length];
+  renderStory(day,dateKey);
+}
+function renderStory(day,dateKey){
+  $("tip").style.display="none";
+  const [sr,en]=day.t.split("|");
   if(n==4&&!done[sel]){done[sel]=1;try{localStorage.setItem("done",JSON.stringify(done))}catch(e){}}
   $("calbtn").classList.toggle("done",!!done[sel]);
   $("date").textContent=(sel==today?"Today, ":"")+new Date(sel*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});

@@ -232,8 +232,9 @@ async function render(){
     $("num").setAttribute("aria-label","No story available");
     $("prev").disabled=true;$("next").disabled=true;
     $("all").hidden=true;
-    $("left").textContent="No story available";
-    $("bar").value=0;$("stat").textContent="Generate a story to add one to GitHub.";
+    const left=Math.max(0,75-(today-start)),fin=Object.keys(done).length;
+    $("left").textContent=`${left}/75 days`;
+    $("bar").value=left;$("stat").textContent=`Stories finished: ${fin}`;
     $("calbtn").classList.remove("done");
     calendar();
     return;

@@ -1,0 +1,211 @@
+{
+  "date": "2027-01-01",
+  "level": "A1",
+  "title": {
+    "sr": "Moj prvi polumaraton",
+    "en": "My First Half Marathon"
+  },
+  "pages": [
+    [
+      {
+        "sr": "Marko živi u Londonu.",
+        "en": "Marko lives in London."
+      },
+      {
+        "sr": "On voli da trči.",
+        "en": "He likes to run."
+      },
+      {
+        "sr": "Svakog jutra trči u parku.",
+        "en": "Every morning he runs in the park."
+      },
+      {
+        "sr": "Sada se sprema za polumaraton.",
+        "en": "Now he is preparing for a half marathon."
+      },
+      {
+        "sr": "Trka je u Srbiji.",
+        "en": "The race is in Serbia."
+      }
+    ],
+    [
+      {
+        "sr": "Marko prvi put ide u Srbiju.",
+        "en": "Marko is going to Serbia for the first time."
+      },
+      {
+        "sr": "On kupuje avionsku kartu.",
+        "en": "He buys a plane ticket."
+      },
+      {
+        "sr": "U petak pakuje ranac.",
+        "en": "On Friday he packs his backpack."
+      },
+      {
+        "sr": "Nosi patike, majicu i vodu.",
+        "en": "He takes trainers, a T-shirt, and water."
+      },
+      {
+        "sr": "Njegova sestra Ana mu želi srećan put.",
+        "en": "His sister Ana wishes him a safe journey."
+      }
+    ],
+    [
+      {
+        "sr": "U subotu stiže u Beograd.",
+        "en": "On Saturday he arrives in Belgrade."
+      },
+      {
+        "sr": "Grad je lep i sunčan.",
+        "en": "The city is beautiful and sunny."
+      },
+      {
+        "sr": "Marko ide do hotela autobusom.",
+        "en": "Marko goes to the hotel by bus."
+      },
+      {
+        "sr": "Zatim šeta pored reke.",
+        "en": "Then he walks beside the river."
+      },
+      {
+        "sr": "Uveče jede supu i hleb.",
+        "en": "In the evening he eats soup and bread."
+      }
+    ],
+    [
+      {
+        "sr": "U nedelju rano ustaje.",
+        "en": "On Sunday he gets up early."
+      },
+      {
+        "sr": "Oblači plavu majicu i nove patike.",
+        "en": "He puts on a blue T-shirt and new trainers."
+      },
+      {
+        "sr": "Na startu vidi mnogo ljudi.",
+        "en": "At the starting line he sees many people."
+      },
+      {
+        "sr": "Jedan čovek mu kaže: „Srećno!”",
+        "en": "A man says to him, “Good luck!”"
+      },
+      {
+        "sr": "Marko počinje trku polako.",
+        "en": "Marko starts the race slowly."
+      }
+    ],
+    [
+      {
+        "sr": "Trči kroz grad i pored parka.",
+        "en": "He runs through the city and beside the park."
+      },
+      {
+        "sr": "Posle deset kilometara umoran je, ali srećan.",
+        "en": "After ten kilometres he is tired but happy."
+      },
+      {
+        "sr": "Pije vodu i nastavlja da trči.",
+        "en": "He drinks water and keeps running."
+      },
+      {
+        "sr": "Na cilju ga čekaju novi prijatelji.",
+        "en": "At the finish, new friends are waiting for him."
+      },
+      {
+        "sr": "Marko završava trku i ponosan je.",
+        "en": "Marko finishes the race and is proud."
+      }
+    ]
+  ],
+  "vocabulary": {
+    "moj": "my",
+    "prvi": "first",
+    "polumaraton": "half marathon",
+    "marko": "Marko",
+    "živi": "lives",
+    "u": "in; at; on",
+    "londonu": "London (locative)",
+    "on": "he",
+    "voli": "likes",
+    "da": "to",
+    "trči": "runs; to run",
+    "svakog": "every (masculine genitive)",
+    "jutra": "morning (genitive)",
+    "parku": "park (locative)",
+    "sada": "now",
+    "se": "reflexive pronoun",
+    "sprema": "prepares; is preparing",
+    "za": "for",
+    "trka": "race",
+    "je": "is",
+    "srbiji": "Serbia (locative)",
+    "put": "journey; trip",
+    "ide": "goes; is going",
+    "kupuje": "buys",
+    "avionsku": "plane (feminine accusative)",
+    "kartu": "ticket (accusative)",
+    "petak": "Friday",
+    "pakuje": "packs",
+    "ranac": "backpack",
+    "nosi": "carries; takes",
+    "patike": "trainers; sneakers",
+    "majicu": "T-shirt (accusative)",
+    "i": "and",
+    "vodu": "water (accusative)",
+    "njegova": "his",
+    "sestra": "sister",
+    "ana": "Ana",
+    "mu": "to him",
+    "želi": "wishes",
+    "srećan": "happy; safe",
+    "subotu": "Saturday (accusative)",
+    "stiže": "arrives",
+    "beograd": "Belgrade",
+    "grad": "city",
+    "lep": "beautiful",
+    "sunčan": "sunny",
+    "do": "to; as far as",
+    "hotela": "hotel (genitive)",
+    "autobusom": "by bus",
+    "zatim": "then",
+    "šeta": "walks",
+    "pored": "beside; next to",
+    "reke": "river (genitive)",
+    "uveče": "in the evening",
+    "jede": "eats",
+    "supu": "soup (accusative)",
+    "hleb": "bread",
+    "nedelju": "Sunday (accusative)",
+    "rano": "early",
+    "ustaje": "gets up",
+    "oblači": "puts on; gets dressed in",
+    "plavu": "blue (feminine accusative)",
+    "nove": "new (plural accusative)",
+    "na": "at; on",
+    "startu": "start (locative)",
+    "vidi": "sees",
+    "mnogo": "many; a lot of",
+    "ljudi": "people (genitive plural)",
+    "jedan": "one; a",
+    "čovek": "man",
+    "kaže": "says",
+    "srećno": "good luck",
+    "počinje": "begins; starts",
+    "polako": "slowly",
+    "kroz": "through",
+    "posle": "after",
+    "deset": "ten",
+    "kilometara": "kilometres (genitive plural)",
+    "umoran": "tired",
+    "ali": "but",
+    "pije": "drinks",
+    "nastavlja": "continues",
+    "cilju": "finish (locative)",
+    "ga": "him",
+    "čekaju": "wait for",
+    "novi": "new",
+    "prijatelji": "friends",
+    "završava": "finishes",
+    "ponosan": "proud"
+  }
+}

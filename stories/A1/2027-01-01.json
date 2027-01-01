@@ -1,0 +1,120 @@
+{
+  "date": "2027-01-01",
+  "level": "A1",
+  "title": {
+    "sr": "Jedan lep dan u gradu",
+    "en": "A Lovely Day in the City"
+  },
+  "pages": [
+    [
+      {
+        "sr": "Ana živi u malom stanu u gradu.",
+        "en": "Ana lives in a small flat in the city."
+      },
+      {
+        "sr": "Danas je subota i Ana ne radi.",
+        "en": "Today is Saturday and Ana is not working."
+      },
+      {
+        "sr": "Ona ustaje u osam sati.",
+        "en": "She gets up at eight o'clock."
+      },
+      {
+        "sr": "Umiva se i pere zube.",
+        "en": "She washes her face and brushes her teeth."
+      },
+      {
+        "sr": "Zatim pije kafu i jede doručak.",
+        "en": "Then she drinks coffee and eats breakfast."
+      }
+    ],
+    [
+      {
+        "sr": "Posle doručka Ana ide u prodavnicu.",
+        "en": "After breakfast Ana goes to the shop."
+      },
+      {
+        "sr": "Ona želi hleb, mleko i jabuke.",
+        "en": "She wants bread, milk and apples."
+      },
+      {
+        "sr": "U prodavnici radi ljubazna žena.",
+        "en": "A friendly woman works in the shop."
+      },
+      {
+        "sr": "Ana traži tri crvene jabuke.",
+        "en": "Ana asks for three red apples."
+      },
+      {
+        "sr": "Žena se smeši i daje joj jabuke.",
+        "en": "The woman smiles and gives her the apples."
+      }
+    ],
+    [
+      {
+        "sr": "Ana izlazi iz prodavnice i ide u park.",
+        "en": "Ana leaves the shop and goes to the park."
+      },
+      {
+        "sr": "Vreme je lepo i sunce sija.",
+        "en": "The weather is nice and the sun is shining."
+      },
+      {
+        "sr": "U parku Ana vidi svog prijatelja Marka.",
+        "en": "In the park Ana sees her friend Marko."
+      },
+      {
+        "sr": "Marko sedi na klupi i čita knjigu.",
+        "en": "Marko is sitting on a bench and reading a book."
+      },
+      {
+        "sr": "Ana mu kaže: „Zdravo, Marko!“",
+        "en": "Ana says to him, “Hello, Marko!”"
+      }
+    ],
+    [
+      {
+        "sr": "Marko je srećan što vidi Anu.",
+        "en": "Marko is happy to see Ana."
+      },
+      {
+        "sr": "Oni razgovaraju i šetaju kroz park.",
+        "en": "They talk and walk through the park."
+      },
+      {
+        "sr": "Zatim idu u mali kafić.",
+        "en": "Then they go to a small café."
+      },
+      {
+        "sr": "Ana pije čaj, a Marko pije sok.",
+        "en": "Ana drinks tea, and Marko drinks juice."
+      },
+      {
+        "sr": "Oni pričaju o porodici, poslu i putovanjima.",
+        "en": "They talk about family, work and travelling."
+      }
+    ],
+    [
+      {
+        "sr": "Ana se vraća kući u pet sati.",
+        "en": "Ana returns home at five o'clock."
+      },
+      {
+        "sr": "Ona je umorna, ali srećna.",
+        "en": "She is tired but happy."
+      },
+      {
+        "sr": "Pravi večeru i sluša muziku.",
+        "en": "She makes dinner and listens to music."
+      },
+      {
+        "sr": "Zove majku i priča joj o svom danu.",
+        "en": "She calls her mother and tells her about her day."
+      },
+      {
+        "sr": "Pre spavanja misli: „Danas je bio lep dan.“",
+        "en": "Before sleeping she thinks, “Today was a lovely day.”"
+      }
+    ]
+  ]
+}

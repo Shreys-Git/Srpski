@@ -1,0 +1,22 @@
+{
+  "name": "Priča dana",
+  "short_name": "Priča dana",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f7fd",
+  "theme_color": "#2c3f8f",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

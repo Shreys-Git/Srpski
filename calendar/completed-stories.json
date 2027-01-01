@@ -1,4 +1,10 @@
 {
-  "start_date": null,
-  "completed": {}
+  "start_date": "2027-01-01",
+  "completed": {
+    "2027-01-01": {
+      "level": "A1",
+      "title_sr": "Moj prvi polumaraton",
+      "title_en": "My First Half Marathon"
+    }
+  }
 }

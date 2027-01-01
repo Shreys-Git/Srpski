@@ -456,6 +456,12 @@ $("finishStory").onclick=()=>{
   $("saveStatus").textContent="ChatGPT should open in a new tab. Keep this reader open until the GitHub commit is confirmed; if no tab appears, allow pop-ups and try again.";
 };
 (async()=>{await loadPersistence();render()})();
+window.addEventListener("focus",async()=>{
+  await loadPersistence();
+  if(!$("wordsView").hidden)list();
+  calendar();
+  $("calbtn").classList.toggle("done",!!done[sel]);
+});
 </script>
 </body>
 </html>

@@ -1,0 +1,120 @@
+{
+  "date": "2027-01-01",
+  "level": "A1",
+  "title": {
+    "sr": "Moj prvi polumaraton",
+    "en": "My First Half Marathon"
+  },
+  "pages": [
+    [
+      {
+        "sr": "Marko je dečak iz malog grada.",
+        "en": "Marko is a boy from a small town."
+      },
+      {
+        "sr": "On voli da trči.",
+        "en": "He likes to run."
+      },
+      {
+        "sr": "Danas ide u Beograd.",
+        "en": "Today he is going to Belgrade."
+      },
+      {
+        "sr": "Tamo trči svoj prvi polumaraton.",
+        "en": "There he will run his first half marathon."
+      },
+      {
+        "sr": "Marko je srećan, ali malo nervozan.",
+        "en": "Marko is happy, but a little nervous."
+      }
+    ],
+    [
+      {
+        "sr": "Ujutru ustaje rano.",
+        "en": "In the morning, he gets up early."
+      },
+      {
+        "sr": "Pakuje majicu, šorc i patike.",
+        "en": "He packs a T-shirt, shorts, and running shoes."
+      },
+      {
+        "sr": "Majka mu pravi sendvič.",
+        "en": "His mother makes him a sandwich."
+      },
+      {
+        "sr": "Otac ga vozi do stanice.",
+        "en": "His father drives him to the station."
+      },
+      {
+        "sr": "Voz za Beograd polazi u osam.",
+        "en": "The train to Belgrade leaves at eight."
+      }
+    ],
+    [
+      {
+        "sr": "Marko sedi pored prozora.",
+        "en": "Marko sits next to the window."
+      },
+      {
+        "sr": "Gleda polja i sela.",
+        "en": "He looks at fields and villages."
+      },
+      {
+        "sr": "U vozu čita o trci.",
+        "en": "On the train, he reads about the race."
+      },
+      {
+        "sr": "U Beograd stiže pre podne.",
+        "en": "He arrives in Belgrade before noon."
+      },
+      {
+        "sr": "Njegov prijatelj Luka čeka ga na stanici.",
+        "en": "His friend Luka is waiting for him at the station."
+      }
+    ],
+    [
+      {
+        "sr": "Zajedno idu do mesta za trku.",
+        "en": "Together they go to the race area."
+      },
+      {
+        "sr": "Marko dobija svoj broj.",
+        "en": "Marko gets his race number."
+      },
+      {
+        "sr": "Na ulici ima mnogo trkača.",
+        "en": "There are many runners in the street."
+      },
+      {
+        "sr": "Luka kaže: „Samo polako!”",
+        "en": "Luka says, “Take it easy!”"
+      },
+      {
+        "sr": "Marko se smeje i sprema za start.",
+        "en": "Marko smiles and gets ready for the start."
+      }
+    ],
+    [
+      {
+        "sr": "Trka počinje, a Marko trči polako.",
+        "en": "The race begins, and Marko runs slowly."
+      },
+      {
+        "sr": "Ljudi mu mašu i navijaju.",
+        "en": "People wave to him and cheer."
+      },
+      {
+        "sr": "Posle mnogo kilometara, umoran je.",
+        "en": "After many kilometres, he is tired."
+      },
+      {
+        "sr": "Ipak, nastavlja i stiže do cilja.",
+        "en": "Still, he continues and reaches the finish line."
+      },
+      {
+        "sr": "Marko je ponosan: završio je svoj prvi polumaraton!",
+        "en": "Marko is proud: he has finished his first half marathon!"
+      }
+    ]
+  ]
+}

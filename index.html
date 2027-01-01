@@ -302,9 +302,29 @@ const isoToday=()=>new Date().toLocaleDateString("en-CA");
 $("storyDate").value=isoToday();
 function chatPrompt(){
   const date=$("storyDate").value||isoToday(),level=$("storyLevel").value,prompt=$("storyPrompt").value.trim();
-  return `Create a Serbian graded-reader story for a language learner. Return ONLY valid JSON, with no markdown fences or commentary, using exactly this schema: {"date":"${date}","level":"${level}","title":{"sr":"Serbian title","en":"English title"},"pages":[[{"sr":"Serbian sentence","en":"English translation"}]]}. The pages array must contain exactly 5 pages, each with exactly 5 sentence objects. Use Serbian Latin script. Match vocabulary, grammar, sentence length and complexity to CEFR ${level}. Provide natural, accurate English translations. The title and all story content must be original. ${prompt?`Story idea: ${prompt}`:`Choose an engaging everyday-life topic suitable for ${level}.`} Do not include extra keys.`;
+  return `Create an original Serbian graded-reader story for a language learner. The requested date is ${date} and CEFR level is ${level}.
+
+STORY REQUIREMENTS
+- Use Serbian Latin script.
+- Match vocabulary, grammar, sentence length and complexity to CEFR ${level}.
+- Write exactly 5 pages, with exactly 5 sentence objects on each page.
+- Every sentence object must have a natural Serbian sentence in "sr" and its accurate English translation in "en".
+- Provide an original Serbian and English title.
+- ${prompt?`Story idea: ${prompt}`:`Choose an engaging everyday-life topic suitable for ${level}.`}
+
+GITHUB COMMIT IS REQUIRED
+After generating the story JSON, use the connected GitHub integration to save it in repository Shreys-Git/Srpski, branch main, at this exact path: stories/${level}/${date}.json.
+1. Check whether that exact file already exists.
+2. If it does not exist, create it. If it exists, update it using its current file SHA.
+3. Commit the complete JSON file with a clear commit message, for example "Add ${level} story for ${date}".
+4. Do not claim the story was saved unless the GitHub operation succeeds. If GitHub access is unavailable or the commit fails, clearly explain that and provide the JSON so it can be committed manually.
+
+OUTPUT
+Return the complete story as valid JSON only, with no Markdown fences and no commentary, using exactly this schema:
+{"date":"${date}","level":"${level}","title":{"sr":"Serbian title","en":"English title"},"pages":[[{"sr":"Serbian sentence","en":"English translation"}]]}
+Do not include extra keys.`;
 }
-$("generate").onclick=()=>{location.href="https://chatgpt.com/?q="+encodeURIComponent(chatPrompt())};
+$("generate").onclick=()=>{window.open("https://chatgpt.com/?q="+encodeURIComponent(chatPrompt()),"_blank","noopener,noreferrer")};
 $("importStory").onclick=()=>{
   const status=$("importStatus");
   try{

@@ -295,6 +295,270 @@
       "dates_saved": [
         "2027-01-01"
       ]
+    },
+    "uzima": {
+      "meaning": "uzima",
+      "sentence_sr": "Posle doručka uzima knjigu.",
+      "sentence_en": "After breakfast, he takes a book.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "kafiću": {
+      "meaning": "kafiću",
+      "sentence_sr": "U kafiću čita i uči srpski.",
+      "sentence_en": "In the café, he reads and studies Serbian.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "mirno": {
+      "meaning": "mirno",
+      "sentence_sr": "Voli mirno jutro.",
+      "sentence_en": "He likes a quiet morning.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "blizu": {
+      "meaning": "near",
+      "sentence_sr": "Marko ide u mali kafić blizu kuće.",
+      "sentence_en": "Marko goes to a small café near his home.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "naručuje": {
+      "meaning": "naručuje",
+      "sentence_sr": "Tamo naručuje jednu kafu i vodu.",
+      "sentence_en": "There, he orders a coffee and water.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "tamo": {
+      "meaning": "tamo",
+      "sentence_sr": "Tamo naručuje jednu kafu i vodu.",
+      "sentence_en": "There, he orders a coffee and water.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "seda": {
+      "meaning": "seda",
+      "sentence_sr": "Seda za sto pored prozora.",
+      "sentence_en": "He sits at a table next to the window.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "prozora": {
+      "meaning": "prozora",
+      "sentence_sr": "Seda za sto pored prozora.",
+      "sentence_en": "He sits at a table next to the window.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "otvara": {
+      "meaning": "opens",
+      "sentence_sr": "Otvara knjigu i piše nove reči.",
+      "sentence_en": "He opens his book and writes new words.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "reči": {
+      "meaning": "words",
+      "sentence_sr": "Otvara knjigu i piše nove reči.",
+      "sentence_en": "He opens his book and writes new words.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "piše": {
+      "meaning": "piše",
+      "sentence_sr": "Otvara knjigu i piše nove reči.",
+      "sentence_en": "He opens his book and writes new words.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "konobar": {
+      "meaning": "konobar",
+      "sentence_sr": "Konobar mu donosi kafu.",
+      "sentence_en": "The waiter brings him coffee.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "donosi": {
+      "meaning": "donosi",
+      "sentence_sr": "Konobar mu donosi kafu.",
+      "sentence_en": "The waiter brings him coffee.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "lekciju": {
+      "meaning": "lekciju",
+      "sentence_sr": "Marko polako pije i čita kratku lekciju.",
+      "sentence_en": "Marko slowly drinks and reads a short lesson.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "kratku": {
+      "meaning": "kratku",
+      "sentence_sr": "Marko polako pije i čita kratku lekciju.",
+      "sentence_en": "Marko slowly drinks and reads a short lesson.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "zapisuje": {
+      "meaning": "zapisuje",
+      "sentence_sr": "Zapisuje ih u svoju svesku.",
+      "sentence_en": "He writes them in his notebook.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "ih": {
+      "meaning": "ih",
+      "sentence_sr": "Zapisuje ih u svoju svesku.",
+      "sentence_en": "He writes them in his notebook.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "svesku": {
+      "meaning": "svesku",
+      "sentence_sr": "Zapisuje ih u svoju svesku.",
+      "sentence_en": "He writes them in his notebook.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "naglas": {
+      "meaning": "naglas",
+      "sentence_sr": "Zatim čita tekst naglas.",
+      "sentence_en": "Then he reads the text aloud.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "čita": {
+      "meaning": "čita",
+      "sentence_sr": "Zatim čita tekst naglas.",
+      "sentence_en": "Then he reads the text aloud.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "podne": {
+      "meaning": "podne",
+      "sentence_sr": "U podne Marko plaća račun.",
+      "sentence_en": "At noon, Marko pays the bill.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "plaća": {
+      "meaning": "plaća",
+      "sentence_sr": "U podne Marko plaća račun.",
+      "sentence_en": "At noon, Marko pays the bill.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "račun": {
+      "meaning": "račun",
+      "sentence_sr": "U podne Marko plaća račun.",
+      "sentence_en": "At noon, Marko pays the bill.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "vraća": {
+      "meaning": "vraća",
+      "sentence_sr": "Vraća knjigu u torbu.",
+      "sentence_en": "He puts the book back in his bag.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "odeću": {
+      "meaning": "odeću",
+      "sentence_sr": "Ide kući i oblači sportsku odeću.",
+      "sentence_en": "He goes home and puts on sports clothes.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "toga": {
+      "meaning": "toga",
+      "sentence_sr": "Posle toga ide u teretanu.",
+      "sentence_en": "After that, he goes to the gym.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "vežba": {
+      "meaning": "vežba",
+      "sentence_sr": "Tamo želi da vežba jedan sat.",
+      "sentence_en": "There, he wants to exercise for one hour.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "sat": {
+      "meaning": "sat",
+      "sentence_sr": "Tamo želi da vežba jedan sat.",
+      "sentence_en": "There, he wants to exercise for one hour.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "hoda": {
+      "meaning": "hoda",
+      "sentence_sr": "U teretani prvo hoda pet minuta.",
+      "sentence_en": "At the gym, he first walks for five minutes.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "odmara": {
+      "meaning": "odmara",
+      "sentence_sr": "Pije vodu i odmara se.",
+      "sentence_en": "He drinks water and rests.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "miran": {
+      "meaning": "miran",
+      "sentence_sr": "Posle treninga je srećan i miran.",
+      "sentence_en": "After the workout, he is happy and calm.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "kod": {
+      "meaning": "kod",
+      "sentence_sr": "Kod kuće ponavlja nove reči na srpskom.",
+      "sentence_en": "At home, he reviews the new words in Serbian.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
+    },
+    "ponavlja": {
+      "meaning": "ponavlja",
+      "sentence_sr": "Kod kuće ponavlja nove reči na srpskom.",
+      "sentence_en": "At home, he reviews the new words in Serbian.",
+      "dates_saved": [
+        "2027-01-02"
+      ]
     }
   }
 }
